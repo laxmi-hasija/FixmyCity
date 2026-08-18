@@ -3,7 +3,14 @@
     align-items: center;
     justify-content: space-between;
     height:4.5rem;
-    padding: 0.3rem;
+    padding:1rem;
+    
+ position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #F7F7F3;
 
 }
 .logo{

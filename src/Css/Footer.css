@@ -1,0 +1,42 @@
+.footer{
+  display: flex;
+  flex-direction: column;
+  background-color:#8BB51D;
+}
+.upperPart{
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  place-items: center;
+  padding:0.5rem;
+}
+.socialLinks{
+  display: flex;
+  flex-direction: column;
+  margin:0.5rem;
+}
+.socialLinks a{
+  color:#111111;
+  font-size: 1.1rem;
+}
+.lowerPart{
+  display: flex;
+   border-top: 1px solid #65A30D;
+   justify-content: center;
+   gap:2rem;
+   padding:1rem;
+   font-weight:700;
+}
+.navlinks{
+  display: flex;
+  flex-direction: column;
+ 
+}
+.navlinks a{
+  text-decoration: none;
+   
+   color:#1A1A1A;
+}
+.intro{
+  display: flex;
+flex-direction: column;
+gap:4px;}

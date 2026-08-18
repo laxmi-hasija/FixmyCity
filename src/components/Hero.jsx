@@ -4,7 +4,7 @@ import mapImage from '../assets/mapImage.jpg'
 import "../Css/Hero.css";
 function Hero() {
   return (
-    <section className="hero">
+    <section id="home"><div className="hero">
       <div className="leftSection">
         <div className="heroBadge">
           <CircleDot className="badgeIcon" />
@@ -27,7 +27,7 @@ function Hero() {
       </div>
       <div className="rightCard">
         <div className="cityCard">  
-          <div className="header"><div className="headerLeft">
+          <div className="rightCardheader"><div className="headerLeft">
             <p className="liveCity">LIVE CITY VIEW</p>
                     <h4>Your neighbourhood</h4>
           </div>
@@ -44,7 +44,8 @@ function Hero() {
 </div>
       
       </div>
-    </section>
+    </div></section>
+    
   );
 }
 export default Hero;
