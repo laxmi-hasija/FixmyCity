@@ -1,4 +1,5 @@
  import { MapPin,ArrowUpRight } from "lucide-react";
+ import {Link} from 'react-router-dom';
  import '../Css/Navbar.css';
  function Navbar(){
  return <section className="Navbar">
@@ -9,13 +10,13 @@
  
     </a>
     <nav className="navigation">
-      <a href="#home">Home</a>
+      <a href="">Home</a>
       <a href="#issues">Issues</a>
       <a href="#howitworks">How it works</a>
       <a href= "#about">About</a>
     </nav>
     <div className="btns">
-      <button className="loginBtn">Login</button>
+      <Link to='/login' className="loginBtn">Login</Link>
 <button className="reportBtn">Report Issue<ArrowUpRight/></button>    </div>
   </div>
  </section>

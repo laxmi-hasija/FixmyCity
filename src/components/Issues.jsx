@@ -1,45 +1,10 @@
 import '../Css/Issues.css'
+import {Link} from "react-router-dom"
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+import issues from "../data/issues";
 function Issue() {
-  const issues = [
-    {
-      issueId: "FM001",
-      title: "Road Pathole",
-      location: "Main Road",
-      status: "Pending",
-      reported: "2 hours ago",
-    },
-
-    {
-      issueId: "FM002",
-      title: "Street Light Not Working",
-      location: "Sector 12",
-      status: "In Progress",
-      reported: "5 hours ago",
-    },
-    {
-      issueId: "FM003",
-      title: "Garbage Overflow",
-      location: "MG Road",
-      status: "Resolved",
-      reported: "2 days ago",
-    },
-    {
-      issueId: "FM004",
-      title: "Water Leakage",
-      location: "Sector 10",
-      status: "Pending",
-      reported: "5 hours ago",
-    },
-    {
-      issueId: "FM005",
-      title: "Open Manhole",
-      location: "Sector 12, Main Road",
-      status: "Pending",
-      reported: "6 hours ago",
-    },
-  ];
+ 
 
   const displayedIssues =  issues.slice(0, 3);
 
@@ -71,13 +36,13 @@ function Issue() {
 
               <p>{`Reported ${issue.reported}`}</p></div> 
               
-              <button className='viewIssue'>View Issue<ArrowRight/></button>
+              <Link to={`/issue/${issue.issueId}`} className='viewIssue'>View Issue<ArrowRight/></Link>
               
             </div>))):(<p>No Issue Found</p>)
           }
         </div>
-        <button className="displayBtn">View All Issues<ArrowRight/>
-        </button>
+        <Link to="/issues" className="displayBtn">View All Issues<ArrowRight/>
+        </Link>
       </div>
     </section>
   );
