@@ -1,0 +1,100 @@
+ .issues{
+  background-color:  #F7F7F3;
+  padding:1rem;
+  margin:0rem 1rem;
+  
+ }
+ .header{
+display: flex;
+flex-direction: column ;
+justify-content: center;
+text-align: center;
+gap:3px;
+margin: 0px 0px 13px;
+}
+.status{
+  text-align: center;
+}
+.issueGrid{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:1.5rem;
+}
+
+.Pending{
+  background-color: red;
+}
+.Progress{
+  background-color: blue;
+}
+.Resolved{
+  background-color:green;
+}
+.dot{
+height: 12px;
+width:12px;
+display: inline-block;
+border-radius: 50%;
+}
+
+.issueCard{
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #E0E0DA;
+  border-radius: 12px;
+  padding:1rem 1.5rem; 
+  gap:1rem;
+}
+.issueStatus{
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap:0.5rem;
+}
+.issueDetails p{
+color:  #6b7280 ;
+}
+.issueDetails{
+  display: flex;
+  flex-direction: column;
+  gap:0.25rem;
+}
+.viewIssue{
+  font-weight: 700 ;
+  background-color:  #8BB51D; 
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  cursor:pointer;
+font-size: 15px;
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+
+}
+.displayBtn{
+  background-color: black;
+  color: white;
+  border: none;
+  display: block;
+  margin: 1rem auto;
+  font-size: 1rem;
+  font-weight: 700;
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  padding:0.7rem 1.4rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+ .header h2{
+  font-size: 2.5rem;
+  margin:0px;
+}
+ .header p{
+ font-size: 1.2rem;
+   color: #52606D;
+}

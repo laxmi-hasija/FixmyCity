@@ -1,0 +1,345 @@
+.profilePage {
+  min-height: 100vh;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 2rem 6%;
+}
+
+/* Top Section */
+
+.profileTopSection {
+  margin-bottom: 2.5rem;
+}
+
+.backToHomeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: #bdbdbd;
+  text-decoration: none;
+
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+
+  transition: 0.2s ease;
+}
+
+.backToHomeBtn:hover {
+  color: #ffffff;
+}
+
+.profileTopSection h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.profileTopSection p {
+  margin-top: 0.5rem;
+  color: #999999;
+}
+
+/* Profile Header */
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+
+  background-color: #181818;
+  border: 1px solid #292929;
+  border-radius: 16px;
+
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.profileAvatar {
+  width: 80px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: #292929;
+  color: #ffffff;
+}
+
+.profileUserInfo h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.4rem;
+}
+
+.profileUserInfo p {
+  margin: 0 0 0.6rem;
+  color: #999999;
+}
+
+.citizenBadge {
+  display: inline-block;
+
+  padding: 0.25rem 0.65rem;
+
+  border-radius: 20px;
+
+  background-color: #242424;
+  color: #bdbdbd;
+
+  font-size: 0.75rem;
+}
+
+/* Sections */
+
+.profileSection {
+  background-color: #181818;
+  border: 1px solid #292929;
+  border-radius: 16px;
+
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.profileSection h3 {
+  margin: 0 0 1.3rem;
+  font-size: 1.1rem;
+}
+
+/* Personal Information */
+
+.profileInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.profileInfoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.infoIcon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #242424;
+  border-radius: 10px;
+}
+
+.profileInfoItem div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.profileInfoItem span {
+  color: #888888;
+  font-size: 0.8rem;
+}
+
+.profileInfoItem strong {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Activity */
+
+.activityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.activityCard {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  padding: 1rem;
+
+  background-color: #202020;
+  border-radius: 12px;
+}
+
+.activityIcon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #292929;
+  border-radius: 10px;
+}
+
+.activityCard div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityCard strong {
+  font-size: 1.3rem;
+}
+
+.activityCard span {
+  color: #888888;
+  font-size: 0.75rem;
+}
+
+/* Section Heading */
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionHeading h3 {
+  margin-bottom: 1.3rem;
+}
+
+.sectionHeading a {
+  color: #ffffff;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* Reported Issues */
+
+.reportedIssue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1rem 0;
+
+  border-top: 1px solid #292929;
+}
+
+.issueId {
+  font-size: 0.7rem;
+  color: #777777;
+}
+
+.reportedIssue h4 {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.reportedIssue p {
+  margin: 0;
+  color: #777777;
+  font-size: 0.8rem;
+}
+
+.issueStatus {
+  padding: 0.35rem 0.7rem;
+
+  border-radius: 20px;
+
+  font-size: 0.7rem;
+}
+
+.pending {
+  background-color: #2b2518;
+  color: #d5b65c;
+}
+
+.progress {
+  background-color: #18252b;
+  color: #6ca9c2;
+}
+
+.resolved {
+  background-color: #1c2a20;
+  color: #71b17d;
+}
+
+/* Actions */
+
+.profileActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+
+  margin-top: 1.5rem;
+}
+
+.editProfileBtn,
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  padding: 0.7rem 1.1rem;
+
+  border-radius: 9px;
+
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.editProfileBtn {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #ffffff;
+}
+
+.logoutBtn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #333333;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+  .profilePage {
+    padding: 1.5rem 1rem;
+  }
+
+  .profileTopSection h1 {
+    font-size: 1.8rem;
+  }
+
+  .profileHeader {
+    padding: 1.2rem;
+  }
+
+  .profileAvatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .profileInfoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .activityGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .reportedIssue {
+    gap: 1rem;
+  }
+
+  .profileActions {
+    justify-content: stretch;
+  }
+
+  .editProfileBtn,
+  .logoutBtn {
+    flex: 1;
+    justify-content: center;
+  }
+}

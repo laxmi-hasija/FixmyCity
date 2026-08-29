@@ -1,0 +1,41 @@
+.workingCards{
+  display: flex;
+  flex-direction: row;
+ gap:1rem;
+    align-items: stretch;
+    flex-wrap: wrap;
+ 
+
+}
+.workingCard {
+  background-color: white;
+  padding:1rem 1.5rem;
+  border: 1px solid #E3E3DE;
+  flex: 1;
+  border-radius: 12px;
+}
+.number{
+  color: #9ACD18;
+}
+.description{ color: #52606D}
+#howitworks .header{
+  text-align: center;
+}
+#howitworks .number{
+  color: #9ACD18;
+}
+#howitWorks .header p{
+  color: #52606D;
+}
+#howitworks {
+  padding: 2rem;
+}
+.workingDescription{
+  color: #52606D;
+}
+.connector{
+  color:#9ACD18;
+font-size: 1.2rem;
+  flex-shrink: 0;
+  align-self: center;
+}

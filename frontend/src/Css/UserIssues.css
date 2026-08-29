@@ -1,0 +1,145 @@
+#userIssues {
+  width: 100%;
+  padding: 20px 20px 50px;
+  box-sizing: border-box;
+}
+
+.userIssues {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+.issueHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.issueHeader h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.issueHeader button {
+  padding: 9px 18px;
+
+  background: transparent;
+  border: 1px solid #111111;
+  border-radius: 7px;
+
+  color: #111111;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.issueHeader button:hover {
+  background-color: #111111;
+  color: white;
+}
+
+
+/* Three cards */
+
+.userissueGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+
+/* Individual card */
+
+.userissue {
+  background-color: white;
+  border: 1px solid #deded8;
+  border-radius: 16px;
+  overflow: hidden;
+
+  padding-bottom: 18px;
+
+  box-sizing: border-box;
+}
+
+
+/* Status */
+
+.userissue > div:first-child {
+  width: fit-content;
+
+  margin: 15px 15px 10px;
+  padding: 5px 11px;
+
+  border-radius: 20px;
+
+  background-color: #eef6d8;
+  color: #6d900c;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* Image */
+
+.userissue img {
+  width: 100%;
+  height: 150px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* Details */
+
+.userissue > div:nth-child(3) {
+  padding: 15px;
+}
+
+.userissue h4 {
+  margin: 0 0 8px;
+
+  font-size: 19px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.userissue p {
+  margin: 5px 0;
+
+  font-size: 14px;
+  color: #66727a;
+}
+
+
+/* View Details */
+
+.userissue > button {
+  margin: 0 15px;
+
+  padding: 9px 15px;
+
+  border: 1px solid #111111;
+  border-radius: 7px;
+
+  background-color: transparent;
+  color: #111111;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.userissue > button:hover {
+  background-color: #8dbb16;
+  border-color: #8dbb16;
+}

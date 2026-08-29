@@ -1,0 +1,41 @@
+
+#userStats {
+  width: 100%;
+  padding: 10px 20px 35px;
+  box-sizing: border-box;
+}
+
+.statsContainer {
+  max-width: 850px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.statsContainer .stat {
+  padding: 22px 25px;
+
+  background-color: #ffffff;
+  border: 1px solid #deded8;
+  border-radius: 16px;
+
+  box-sizing: border-box;
+}
+
+.statsContainer .stat h4 {
+  margin: 0 0 8px;
+
+  font-size: 17px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.statsContainer .stat p {
+  margin: 0;
+
+  font-size: 28px;
+  font-weight: 600;
+  color: #111111;
+}

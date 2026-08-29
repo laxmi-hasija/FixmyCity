@@ -1,0 +1,220 @@
+.reportPage {
+  min-height: calc(100vh - 70px);
+  padding: 45px 20px 60px;
+  box-sizing: border-box;
+  background-color: #f7f7f3;
+}
+
+.reportContainer {
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.reportHeading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.reportHeading h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.reportHeading p {
+  margin: 0;
+  font-size: 16px;
+  color: #66727a;
+}
+
+
+/* Form */
+
+.reportForm {
+  padding: 30px;
+
+  background-color: #ffffff;
+  border: 1px solid #deded8;
+  border-radius: 18px;
+
+  box-sizing: border-box;
+}
+
+
+/* Form Group */
+
+.formGroup {
+  margin-bottom: 22px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+}
+
+
+/* Inputs */
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #d5d5cf;
+  border-radius: 8px;
+
+  background-color: #fafaf7;
+  color: #111111;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: #8dbb16;
+  box-shadow: 0 0 0 2px rgba(141, 187, 22, 0.12);
+}
+
+.formGroup textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+
+/* Location */
+
+.locationInput {
+  position: relative;
+}
+
+.locationInput svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  color: #8dbb16;
+}
+
+.locationInput input {
+  padding-left: 40px;
+}
+
+
+/* Image Upload */
+
+.imageUpload {
+  width: 100%;
+  min-height: 170px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  box-sizing: border-box;
+
+  border: 2px dashed #d5d5cf;
+  border-radius: 12px;
+
+  background-color: #fafaf7;
+
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.imageUpload:hover {
+  border-color: #8dbb16;
+  background-color: #f4f8e9;
+}
+
+.imageUpload svg {
+  font-size: 28px;
+  color: #8dbb16;
+}
+
+.imageUpload span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.imageUpload small {
+  font-size: 13px;
+  color: #7a858b;
+}
+
+.imageUpload img {
+  width: 100%;
+  height: 220px;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* Submit button */
+
+.submitIssue {
+  width: 100%;
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #8dbb16;
+  color: #111111;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.submitIssue:hover {
+  background-color: #7da914;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .reportPage {
+    padding: 30px 15px 40px;
+  }
+
+  .reportHeading h1 {
+    font-size: 30px;
+  }
+
+  .reportHeading p {
+    font-size: 14px;
+  }
+
+  .reportForm {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .formGroup {
+    margin-bottom: 18px;
+  }
+}

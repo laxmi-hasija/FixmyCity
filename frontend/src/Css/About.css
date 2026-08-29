@@ -1,0 +1,65 @@
+.aboutsection{
+  margin:1rem 2rem;
+}
+.stat{
+  background-color: white;
+   border: 1px solid #E2E8F0;
+   border-radius:12px;
+   padding: 1rem 2rem;
+}
+
+.statsCards{
+  display: flex;
+  justify-content: center;
+  gap:1rem;
+    
+
+}
+.bottomCards{
+  display: flex;
+  gap:2rem;
+
+  justify-content:center;
+  align-items: center;
+}
+.bottomCard{
+  flex:1;
+  background-color: white;
+  border: 1px solid #D9E2EC;
+  max-width:400px;
+  border-radius:16px;
+  padding:1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap:0.5rem;
+}
+.bottomCard p{
+  color:#52606D;
+}
+.stat p{
+  color:#475569;
+}
+.whyFixMyCity{
+  text-align: center;
+}
+.statNumber{
+  color: #84CC16;
+}
+.Icon{
+  color: #84CC16;
+  stroke-width: 2;
+}
+.HeadingAndIcon{
+  display: flex;
+  align-items: center;
+  gap:0.25rem;
+}
+ .description{
+  font-size: 1rem;
+  text-align: center;
+  margin: 12px ;
+}
+.whyFixMyCity{
+  font-size: 1.5rem;
+  margin: 20px auto;
+}

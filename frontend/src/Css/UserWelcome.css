@@ -1,0 +1,25 @@
+#welcomeSection {
+  text-align: center;
+  padding: 45px 20px 30px;
+}
+
+.welcomeHeading {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -1px;
+}
+
+.wSubHeading {
+  margin: 8px 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.welcomepara {
+  margin: 0;
+  font-size: 17px;
+  color: #5f6f7a;
+}
