@@ -76,7 +76,10 @@ const login = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Server Error"
-    });
+     
+
+    },
+   console.log(error.response?.data || error.message));
   }
 };
 

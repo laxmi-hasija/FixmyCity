@@ -9,6 +9,7 @@ import UserDashboard from './pages/UserDashboard';
 import ForgotPassword from './components/ForgotPassword';
 import ReportIssue from './pages/ReportIssueForm';
 import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
 function App(){
   return(
     <BrowserRouter>
@@ -20,6 +21,7 @@ function App(){
       <Route path='/login' element={<Login/>}/>
       <Route path='/signUp' element={<SignUp/>}/>
       <Route path='/userDashboard' element={<UserDashboard/>}/>
+      <Route path='/adminDashboard' element={<AdminDashboard/>}/>
       <Route path='/login/forgotpassword' element={<ForgotPassword/>}/>
       <Route path='/reportissue' element={<ReportIssue/>}/>
       <Route path = '/profile' element={<Profile/>}/>

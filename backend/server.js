@@ -5,7 +5,7 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const issueRoutes = require("./routes/IssueRoutes");
 const app = express();
-
+const path = require("path");
 app.use(cors());
 app.use(express.json());
 connectDB();
@@ -14,6 +14,10 @@ app.use("/api/issues", issueRoutes);
 app.get("/", (req, res) => {
   res.send("FixMyCity Backend is Running 🚀");
 });
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
 
 const PORT = 5000;
 app.use("/api/auth", authRoutes);

@@ -1,0 +1,59 @@
+.adminStats {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto 55px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.adminStatCard {
+  padding: 28px 24px;
+
+  background-color: #ffffff;
+  border: 1px solid #deded9;
+  border-radius: 14px;
+}
+
+.adminStatCard h4 {
+  margin: 0 0 12px;
+
+  color: #111111;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.adminStatCard p {
+  margin: 0;
+
+  color: #111111;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.adminStatCard:hover {
+  border-color: #8abc0a;
+}
+
+@media (max-width: 850px) {
+  .adminStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .adminStats {
+    width: calc(100% - 30px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .adminStatCard {
+    padding: 22px 20px;
+  }
+
+  .adminStatCard p {
+    font-size: 28px;
+  }
+}

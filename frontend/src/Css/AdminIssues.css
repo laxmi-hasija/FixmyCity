@@ -1,0 +1,120 @@
+.adminIssues {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+}
+
+.adminIssuesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.adminIssuesHeader h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #111111;
+}
+
+.adminIssuesHeader button {
+  padding: 10px 18px;
+  border: 1px solid #111111;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adminIssuesHeader button:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+.adminIssuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.adminIssueCard {
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #deded9;
+  border-radius: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pending {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.progress {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.resolved {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.adminIssueCard h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #111111;
+}
+
+.adminIssueCard p {
+  margin: 0 0 8px;
+  color: #5f6368;
+}
+
+.adminIssueCard small {
+  display: block;
+  margin-bottom: 20px;
+  color: #777777;
+}
+
+.adminIssueCard button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8abc0a;
+  color: #111111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adminIssueCard button:hover {
+  background-color: #78a500;
+}
+
+@media (max-width: 850px) {
+  .adminIssuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .adminIssues {
+    width: calc(100% - 30px);
+  }
+
+  .adminIssuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .adminIssuesHeader h2 {
+    font-size: 24px;
+  }
+}

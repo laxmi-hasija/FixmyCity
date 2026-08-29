@@ -1,270 +1,209 @@
-/* ==============================
-   Main Card
-================================ */
-
-.viewIssueCard {
-  width: calc(100% - 20px);
-  min-height: calc(100vh - 20px);
-  margin: 10px;
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 14px;
-  overflow: hidden;
+.viewIssueDetailPage {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 20px;
+  background-color: #fafaf7;
   box-sizing: border-box;
 }
 
-
-/* ==============================
-   Top Section
-================================ */
-
-.topSection {
-  height: 68px;
-  padding: 0 32px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  border-bottom: 1px solid #eeeeee;
-  box-sizing: border-box;
+.viewIssueDetailPage .issueDetailContainer {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.backtoissuebtn {
+.viewIssueDetailPage .backToIssues {
+  width: fit-content;
+  margin-bottom: 22px;
+
   display: flex;
   align-items: center;
   gap: 7px;
 
- color:#8BB51D;
+  color: #111111;
   text-decoration: none;
-
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 700;
 }
 
-.backtoissuebtn:hover {
-  color: #729614;
+.viewIssueDetailPage .backToIssues:hover {
+  color: #95c11f;
 }
 
-.backtoissuebtn svg {
-  font-size: 18px;
+.viewIssueDetailPage .backToIssues svg {
+  width: 19px;
+  height: 19px;
 }
 
-
-.idAndStatus {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.issueid,
-.issueStatus {
-  margin: 0;
-  font-size: 18px;
-  color: #111827;
-}
-
-.issueStatus {
-  font-weight: 500;
-}
-
-
-/* ==============================
-   Main Section
-================================ */
-
-.mainSection {
+.viewIssueDetailPage .issueDetailCard {
   display: grid;
-  grid-template-columns: 55% 1fr;
-  gap: 32px;
+  grid-template-columns: 1fr 1.2fr;
 
-  padding: 20px 32px 35px;
-  box-sizing: border-box;
-}
-
-
-/* ==============================
-   Image
-================================ */
-
-.imageSection {
-  width: 100%;
-  height: 530px;
   overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #deded9;
   border-radius: 16px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
 }
 
-.imageSection img {
+.viewIssueDetailPage .issueDetailImage {
+  width: 100%;
+  min-height: 480px;
+}
+
+.viewIssueDetailPage .issueDetailImage img {
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: cover;
 }
 
-
-/* ==============================
-   Details
-================================ */
-
-.detailSection {
-  padding: 2px 5px;
+.viewIssueDetailPage .issueDetailContent {
+  padding: 36px;
 }
 
-.issueHeading {
-  margin: 0;
-  font-size: 27px;
+.viewIssueDetailPage .detailStatus {
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 6px 12px;
+
+  display: inline-block;
+
+  border-radius: 20px;
+
+  font-size: 13px;
   font-weight: 700;
-  color: #111827;
+  text-transform: capitalize;
 }
 
-.issueLocation {
-  margin: 5px 0 25px;
-
-  font-size: 18px;
-  color: #6b7280;
+.viewIssueDetailPage .detailStatus.pending {
+  background-color: #fee2e2;
+  color: #dc2626;
 }
 
-
-/* ==============================
-   Description
-================================ */
-
-.issuedescription {
-  margin-bottom: 25px;
+.viewIssueDetailPage .detailStatus.in-progress {
+  background-color: #dbeafe;
+  color: #2563eb;
 }
 
-.DescriptionHeading {
-  margin: 0 0 7px;
-
-  font-size: 16px;
-  font-weight: 600;
-  color: #4b5563;
+.viewIssueDetailPage .detailStatus.resolved {
+  background-color: #dcfce7;
+  color: #15803d;
 }
 
-.issuedescription p {
-  margin: 0;
+.viewIssueDetailPage .issueDetailContent h1 {
+  margin: 0 0 12px;
 
-  font-size: 16px;
-  line-height: 1.6;
-  color: #111827;
+  color: #111111;
+  font-size: 34px;
+  line-height: 1.2;
 }
 
+.viewIssueDetailPage .issueCategory {
+  margin: 0 0 24px;
 
-/* ==============================
-   Bottom Details
-================================ */
+  color: #7fa50f;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
 
-.mainSectionBottomDetails {
+.viewIssueDetailPage .issueInformation {
+  margin-bottom: 28px;
+
   display: flex;
   flex-direction: column;
-  gap: 18px;
-
-  margin-top: 20px;
+  gap: 14px;
 }
 
-.detail h4 {
-  margin: 0 0 4px;
+.viewIssueDetailPage .issueInformation div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 
+  color: #5f6368;
   font-size: 15px;
-  font-weight: 600;
-  color: #6b7280;
 }
 
-.detail p {
+.viewIssueDetailPage .issueInformation svg {
+  width: 21px;
+  height: 21px;
+
+  color: #95c11f;
+  flex-shrink: 0;
+}
+
+.viewIssueDetailPage .descriptionSection {
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e0;
+}
+
+.viewIssueDetailPage .descriptionSection h2 {
+  margin: 0 0 12px;
+
+  color: #111111;
+  font-size: 22px;
+}
+
+.viewIssueDetailPage .descriptionSection p {
   margin: 0;
 
+  color: #5f6368;
   font-size: 16px;
-  color: #111827;
+  line-height: 1.8;
+  white-space: pre-wrap;
 }
 
+.viewIssueDetailPage .detailMessage {
+  margin: 80px auto 25px;
 
-/* ==============================
-   Timeline
-================================ */
-
-.timelineSection {
-  margin: 0 32px 30px;
-  padding: 25px;
-
-  border-top: 1px solid #eeeeee;
+  text-align: center;
+  color: #5f6368;
+  font-size: 18px;
 }
 
-
-/* ==============================
-   Tablet
-================================ */
-
-@media (max-width: 900px) {
-  .mainSection {
+@media (max-width: 800px) {
+  .viewIssueDetailPage .issueDetailCard {
     grid-template-columns: 1fr;
   }
 
-  .imageSection {
-    height: 400px;
+  .viewIssueDetailPage .issueDetailImage {
+    min-height: auto;
+    height: 340px;
+  }
+
+  .viewIssueDetailPage .issueDetailContent {
+    padding: 30px;
+  }
+
+  .viewIssueDetailPage .issueDetailContent h1 {
+    font-size: 30px;
   }
 }
 
-
-/* ==============================
-   Mobile
-================================ */
-
-@media (max-width: 600px) {
-  .viewIssueCard {
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    border-radius: 0;
+@media (max-width: 500px) {
+  .viewIssueDetailPage {
+    padding: 30px 15px;
   }
 
-  .topSection {
-    height: 60px;
-    padding: 0 16px;
+  .viewIssueDetailPage .issueDetailImage {
+    height: 230px;
   }
 
-  .backtoissuebtn {
-    font-size: 16px;
+  .viewIssueDetailPage .issueDetailContent {
+    padding: 22px 18px;
   }
 
-  .idAndStatus {
-    gap: 12px;
+  .viewIssueDetailPage .issueDetailContent h1 {
+    font-size: 25px;
   }
 
-  .issueid,
-  .issueStatus {
-    font-size: 14px;
+  .viewIssueDetailPage .descriptionSection h2 {
+    font-size: 20px;
   }
 
-  .mainSection {
-    display: block;
-    padding: 16px;
-  }
-
-  .imageSection {
-    width: 100%;
-    height: 280px;
-    border-radius: 12px;
-  }
-
-  .detailSection {
-    padding: 20px 0 0;
-  }
-
-  .issueHeading {
-    font-size: 24px;
-  }
-
-  .issueLocation {
-    font-size: 16px;
-  }
-
-  .issuedescription p {
+  .viewIssueDetailPage .descriptionSection p {
     font-size: 15px;
-  }
-
-  .timelineSection {
-    margin: 0 16px 20px;
   }
 }

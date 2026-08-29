@@ -18,10 +18,12 @@ export default function UserIssues({ issues }) {
               <div>{userissue.status}</div>
 
               <div>
-                <img
-                  src={userissue.image || garbage}
-                  alt={userissue.title}
-                />
+              {userissue.image && (
+  <img
+    src={`http://localhost:5000${userissue.image}`}
+    alt={userissue.title}
+  />
+)}
               </div>
 
               <div>

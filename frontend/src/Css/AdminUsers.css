@@ -1,0 +1,101 @@
+.adminUsers {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+}
+
+.adminUsersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.adminUsersHeader h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #111111;
+}
+
+.adminUsersHeader button {
+  padding: 10px 18px;
+  border: 1px solid #111111;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #111111;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adminUsersHeader button:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+.adminUsersTable {
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #deded9;
+  border-radius: 14px;
+}
+
+.adminUserRow {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr 0.6fr 0.8fr;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.adminUserRow:last-child {
+  border-bottom: none;
+}
+
+.adminUserHeading {
+  background-color: #f4f4ef;
+  color: #111111;
+  font-weight: 700;
+}
+
+.adminUserRow span {
+  color: #4b4b4b;
+  font-size: 15px;
+}
+
+.activeUser,
+.inactiveUser {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px !important;
+  font-weight: 700;
+}
+
+.activeUser {
+  background-color: #dcfce7;
+  color: #15803d !important;
+}
+
+.inactiveUser {
+  background-color: #fee2e2;
+  color: #dc2626 !important;
+}
+
+@media (max-width: 700px) {
+  .adminUsersTable {
+    overflow-x: auto;
+  }
+
+  .adminUserRow {
+    min-width: 700px;
+  }
+}
+
+@media (max-width: 550px) {
+  .adminUsers {
+    width: calc(100% - 30px);
+  }
+
+  .adminUsersHeader h2 {
+    font-size: 24px;
+  }
+}

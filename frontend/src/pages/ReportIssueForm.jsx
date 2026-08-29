@@ -1,9 +1,11 @@
 import "../Css/ReportIssue.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaCamera, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
 
 export default function ReportIssue() {
+  const navigate = useNavigate();
   const [issueReport, setIssueReport] = useState({
     title: "",
     category: "",
@@ -39,20 +41,21 @@ export default function ReportIssue() {
 
     const token = localStorage.getItem("token");
 
-    console.log("Token being sent:", token);
+    const formData = new FormData();
+
+    formData.append("title", issueReport.title);
+    formData.append("category", issueReport.category);
+    formData.append("description", issueReport.description);
+    formData.append("location", issueReport.location);
+
+    if (issueReport.image) {
+      formData.append("image", issueReport.image);
+    }
 
     axios
       .post(
         "http://localhost:5000/api/issues",
-
-        {
-          title: issueReport.title,
-          category: issueReport.category,
-          description: issueReport.description,
-          location: issueReport.location,
-          image: "",
-        },
-
+        formData,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -73,15 +76,20 @@ export default function ReportIssue() {
         });
 
         setImagePreview(null);
+         navigate("/userDashboard");
       })
       .catch((error) => {
-        console.log(error.response?.data || error.message);
+        console.log(
+          error.response?.data || error.message
+        );
 
         alert(
           error.response?.data?.message ||
+            error.message ||
             "Unable to submit issue"
         );
       });
+     
   };
 
   return (
@@ -91,13 +99,19 @@ export default function ReportIssue() {
           <h1>Report an Issue</h1>
 
           <p>
-            Help us make your city better by reporting a problem in your area.
+            Help us make your city better by
+            reporting a problem in your area.
           </p>
         </div>
 
-        <form className="reportForm" onSubmit={handleSubmit}>
+        <form
+          className="reportForm"
+          onSubmit={handleSubmit}
+        >
           <div className="formGroup">
-            <label htmlFor="title">Issue Title</label>
+            <label htmlFor="title">
+              Issue Title
+            </label>
 
             <input
               type="text"
@@ -111,7 +125,9 @@ export default function ReportIssue() {
           </div>
 
           <div className="formGroup">
-            <label htmlFor="category">Category</label>
+            <label htmlFor="category">
+              Category
+            </label>
 
             <select
               id="category"
@@ -120,19 +136,33 @@ export default function ReportIssue() {
               onChange={handleChange}
               required
             >
-              <option value="">Select a category</option>
-              <option value="garbage">Garbage</option>
-              <option value="road">Road & Potholes</option>
+              <option value="">
+                Select a category
+              </option>
+
+              <option value="garbage">
+                Garbage
+              </option>
+
+              <option value="road">
+                Road & Potholes
+              </option>
+
               <option value="streetlight">
                 Street Light
               </option>
+
               <option value="water">
                 Water Supply
               </option>
+
               <option value="drainage">
                 Drainage
               </option>
-              <option value="other">Other</option>
+
+              <option value="other">
+                Other
+              </option>
             </select>
           </div>
 
@@ -153,7 +183,9 @@ export default function ReportIssue() {
           </div>
 
           <div className="formGroup">
-            <label htmlFor="location">Location</label>
+            <label htmlFor="location">
+              Location
+            </label>
 
             <div className="locationInput">
               <FaMapMarkerAlt />
@@ -185,8 +217,14 @@ export default function ReportIssue() {
               ) : (
                 <>
                   <FaCamera />
-                  <span>Upload an image</span>
-                  <small>PNG, JPG or JPEG</small>
+
+                  <span>
+                    Upload an image
+                  </span>
+
+                  <small>
+                    PNG, JPG or JPEG
+                  </small>
                 </>
               )}
             </label>

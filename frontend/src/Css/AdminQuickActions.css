@@ -1,0 +1,61 @@
+
+  .adminQuickActions {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto 60px;
+}
+
+
+.adminQuickActions h2 {
+  margin: 0 0 22px;
+  font-size: 32px;
+  color: #111111;
+}
+
+.quickActionCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.quickActionCards button {
+  padding: 16px 18px;
+  border: 1px solid #111111;
+  border-radius: 12px;
+
+  background-color: #111111;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.quickActionCards button:hover {
+  background-color: #95c11f;
+  color: #111111;
+  border-color: #95c11f;
+}
+
+@media (max-width: 700px) {
+  .adminQuickActions {
+    width: calc(100% - 30px);
+  }
+
+  .quickActionCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminQuickActions h2 {
+    font-size: 25px;
+  }
+
+  .quickActionCards button {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+}

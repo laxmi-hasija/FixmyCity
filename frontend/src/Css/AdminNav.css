@@ -1,0 +1,85 @@
+.adminNav {
+  width: 100%;
+  min-height: 80px;
+  padding: 16px 3%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  background-color: #fafaf7;
+  border-bottom: 1px solid #deded9;
+}
+
+.adminNav h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #111111;
+}
+
+.adminNavLinks {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.adminNavLinks a {
+  color: #111111;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.adminNavLinks a:hover {
+  color: #8abc0a;
+}
+
+.adminLogoutButton {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 9px;
+
+  background-color: #8abc0a;
+  color: #111111;
+
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adminLogoutButton:hover {
+  background-color: #77a500;
+}
+
+@media (max-width: 700px) {
+  .adminNav {
+    flex-wrap: wrap;
+    padding: 15px 20px;
+  }
+
+  .adminNavLinks {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminNav h2 {
+    font-size: 22px;
+  }
+
+  .adminNavLinks {
+    gap: 16px;
+  }
+
+  .adminNavLinks a {
+    font-size: 14px;
+  }
+
+  .adminLogoutButton {
+    padding: 10px 15px;
+  }
+}

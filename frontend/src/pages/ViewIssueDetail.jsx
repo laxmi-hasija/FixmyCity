@@ -1,59 +1,138 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import garbage from "../assets/garbageOverflow.png";
+import { ArrowLeft, MapPin, CalendarDays } from "lucide-react";
+import axios from "axios";
+
 import "../Css/ViewIssueDetail.css";
-import issues from "../data/issues";
-import { FaArrowLeft } from "react-icons/fa";
 
-function ViewIssueDetail() {
+export default function ViewIssueDetail() {
   const { id } = useParams();
-  console.log(id);
 
-  const issue = issues.find((item) => item.issueId === id);
-  return issue ? (
-    <div className="viewIssueCard">
-      <div className="topSection">
-        <Link to="/issues" className="backtoissuebtn"><FaArrowLeft/>Back to Issues</Link>
-        <div className="idAndStatus">
-          <p className="issueid">{issue.issueId}</p>
-          <p className="issueStatus">{issue.status}</p>
-        </div>
-        </div>
-        <div className="mainSection">
-          <div className="imageSection">
-            <img src={garbage}></img>
-          </div>
-          <div className="detailSection">
-            <h4 className="issueHeading">{issue.title}</h4>
-            <p className="issueLocation">{issue.location}</p>
-            <div className="issuedescription">
-              <h4 className="DescriptionHeading">Description</h4>
-            <p>
-              {issue.description}
-            </p>
+  const [issue, setIssue] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const getIssueById = async () => {
+    try {
+      const response = await axios.get(
+        `http://localhost:5000/api/issues/${id}`
+      );
+
+      setIssue(response.data.issue);
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+
+      setError(
+        error.response?.data?.message ||
+          "Unable to fetch issue details"
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getIssueById();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <section className="viewIssueDetailPage">
+        <p className="detailMessage">
+          Loading issue details...
+        </p>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="viewIssueDetailPage">
+        <p className="detailMessage">{error}</p>
+
+        <Link to="/issues" className="backToIssues">
+          <ArrowLeft />
+          Back to Issues
+        </Link>
+      </section>
+    );
+  }
+
+  if (!issue) {
+    return (
+      <section className="viewIssueDetailPage">
+        <p className="detailMessage">
+          Issue not found.
+        </p>
+      </section>
+    );
+  }
+
+  const statusClass = issue.status
+    ?.toLowerCase()
+    .replaceAll(" ", "-");
+
+  return (
+    <section className="viewIssueDetailPage">
+      <div className="issueDetailContainer">
+        <Link to="/issues" className="backToIssues">
+          <ArrowLeft />
+          Back to Issues
+        </Link>
+
+        <div className="issueDetailCard">
+          {issue.image && (
+            <div className="issueDetailImage">
+              <img
+                src={`http://localhost:5000${issue.image}`}
+                alt={issue.title}
+              />
             </div>
-            
-            <div className="mainSectionBottomDetails">  
-              <div className="detail">
-                <h4>Category</h4>
-                <p>{issue.category}</p>
+          )}
+
+          <div className="issueDetailContent">
+            <span
+              className={`detailStatus ${statusClass}`}
+            >
+              {issue.status}
+            </span>
+
+            <h1>{issue.title}</h1>
+
+            <p className="issueCategory">
+              Category: {issue.category}
+            </p>
+
+            <div className="issueInformation">
+              <div>
+                <MapPin />
+                <span>{issue.location}</span>
               </div>
-              <div className="detail">
-                <h4>Reported</h4>
-                <p>{issue.reported}</p>
+
+              <div>
+                <CalendarDays />
+
+                <span>
+                  Reported on{" "}
+                  {new Date(
+                    issue.createdAt
+                  ).toLocaleDateString("en-IN", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </span>
               </div>
-              <div className="detail">
-                <h4>Status</h4>
-                <p>{issue.status}</p>
-              </div>
-</div>
-          
+            </div>
+
+            <div className="descriptionSection">
+              <h2>Issue Description</h2>
+
+              <p>{issue.description}</p>
+            </div>
           </div>
         </div>
-        <div className="timelineSection"></div>
       </div>
-  
-  ) : (
-    <div>Issuee Not found</div>
+    </section>
   );
 }
-export default ViewIssueDetail;

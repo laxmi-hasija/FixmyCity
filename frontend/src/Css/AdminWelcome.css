@@ -1,0 +1,56 @@
+.adminWelcome {
+  width: 100%;
+  padding: 55px 20px 35px;
+  text-align: center;
+}
+
+.adminWelcome h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  color: #111111;
+}
+
+.adminWelcome h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  color: #111111;
+}
+
+.adminWelcome p {
+  margin: 0;
+  font-size: 17px;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .adminWelcome {
+    padding: 45px 18px 30px;
+  }
+
+  .adminWelcome h1 {
+    font-size: 34px;
+  }
+
+  .adminWelcome h3 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 480px) {
+  .adminWelcome {
+    padding: 35px 15px 25px;
+  }
+
+  .adminWelcome h1 {
+    font-size: 28px;
+  }
+
+  .adminWelcome h3 {
+    font-size: 17px;
+  }
+
+  .adminWelcome p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+}
