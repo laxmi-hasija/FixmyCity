@@ -1,65 +1,242 @@
-.aboutsection{
-  margin:1rem 2rem;
-}
-.stat{
-  background-color: white;
-   border: 1px solid #E2E8F0;
-   border-radius:12px;
-   padding: 1rem 2rem;
+#about {
+  width: 100%;
+  padding: 50px 20px;
+  background-color: #fafaf7;
+  box-sizing: border-box;
+  scroll-margin-top: 90px;
 }
 
-.statsCards{
+#about .aboutSection {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+
+#about .header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#about .header h2 {
+  margin: 0 0 8px;
+  color: #111111;
+  font-size: 38px;
+}
+
+#about .header p {
+  margin: 0;
+  color: #52606d;
+  font-size: 17px;
+}
+
+/* Main description */
+
+#about .description {
+  max-width: 700px;
+  margin: 12px auto 30px;
+
+  color: #52606d;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Stats cards */
+
+#about .statsCards {
   display: flex;
   justify-content: center;
-  gap:1rem;
-    
-
+  gap: 1rem;
+  flex-wrap: wrap;
 }
-.bottomCards{
+
+#about .stat {
+  min-width: 200px;
+  flex: 1;
+  padding: 1.2rem 2rem;
+
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+#about .statNumber {
+  margin: 0 0 8px;
+  color: #84cc16;
+  font-size: 28px;
+}
+
+#about .stat p {
+  margin: 0;
+  color: #475569;
+  font-size: 15px;
+}
+
+/* Why FixMyCity */
+
+#about .whyFixMyCity {
+  margin: 35px auto 22px;
+
+  color: #111111;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Bottom cards */
+
+#about .bottomCards {
   display: flex;
-  gap:2rem;
-
-  justify-content:center;
-  align-items: center;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
 }
-.bottomCard{
-  flex:1;
-  background-color: white;
-  border: 1px solid #D9E2EC;
-  max-width:400px;
-  border-radius:16px;
-  padding:1rem 2rem;
+
+#about .bottomCard {
+  width: 100%;
+  max-width: 400px;
+  flex: 1;
+
+  padding: 1.4rem 2rem;
+
   display: flex;
   flex-direction: column;
-  gap:0.5rem;
+  gap: 0.5rem;
+
+  background-color: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 16px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
-.bottomCard p{
-  color:#52606D;
+
+#about .bottomCard:hover {
+  transform: translateY(-4px);
+  border-color: #84cc16;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
 }
-.stat p{
-  color:#475569;
-}
-.whyFixMyCity{
-  text-align: center;
-}
-.statNumber{
-  color: #84CC16;
-}
-.Icon{
-  color: #84CC16;
-  stroke-width: 2;
-}
-.HeadingAndIcon{
+
+#about .headingAndIcon {
   display: flex;
   align-items: center;
-  gap:0.25rem;
+  gap: 0.5rem;
 }
- .description{
-  font-size: 1rem;
-  text-align: center;
-  margin: 12px ;
+
+#about .headingAndIcon h4 {
+  margin: 0;
+  color: #111111;
+  font-size: 18px;
 }
-.whyFixMyCity{
-  font-size: 1.5rem;
-  margin: 20px auto;
+
+#about .icon {
+  width: 25px;
+  height: 25px;
+
+  color: #84cc16;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+#about .bottomCard p {
+  margin: 0;
+
+  color: #52606d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+  #about {
+    padding: 45px 18px;
+    scroll-margin-top: 85px;
+  }
+
+  #about .header h2 {
+    font-size: 33px;
+  }
+
+  #about .bottomCards {
+    gap: 1rem;
+  }
+
+  #about .bottomCard {
+    padding: 1.3rem;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  #about {
+    padding: 40px 15px;
+    scroll-margin-top: 80px;
+  }
+
+  #about .header h2 {
+    font-size: 28px;
+  }
+
+  #about .header p {
+    font-size: 15px;
+  }
+
+  #about .description {
+    margin-bottom: 25px;
+    font-size: 14px;
+  }
+
+  #about .statsCards {
+    flex-direction: column;
+  }
+
+  #about .stat {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #about .bottomCards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #about .bottomCard {
+    max-width: 100%;
+  }
+
+  #about .whyFixMyCity {
+    margin-top: 30px;
+    font-size: 1.35rem;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+  #about {
+    padding: 34px 12px;
+  }
+
+  #about .header h2 {
+    font-size: 25px;
+  }
+
+  #about .stat {
+    padding: 1rem;
+  }
+
+  #about .statNumber {
+    font-size: 24px;
+  }
+
+  #about .bottomCard {
+    padding: 1.1rem;
+  }
 }

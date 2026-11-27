@@ -1,0 +1,29 @@
+.userDashboard {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #fafaf7;
+}
+
+.userDashboard .userDashboardContent {
+  width: 100%;
+  padding-top: 76px;
+  box-sizing: border-box;
+}
+
+.userDashboard #welcomeSection,
+.userDashboard #userIssues,
+.userDashboard #reportIssue {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 760px) {
+  .userDashboard .userDashboardContent {
+    padding-top: 70px;
+  }
+
+  .userDashboard #welcomeSection,
+  .userDashboard #userIssues,
+  .userDashboard #reportIssue {
+    scroll-margin-top: 85px;
+  }
+}

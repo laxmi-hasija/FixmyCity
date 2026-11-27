@@ -10,21 +10,35 @@ import ForgotPassword from './components/ForgotPassword';
 import ReportIssue from './pages/ReportIssueForm';
 import Profile from './pages/Profile';
 import AdminDashboard from './pages/AdminDashboard';
+import ManageIssues from './pages/Manageissues';
+import ManageUsers from './pages/Manageusers';
+import ViewReports from './pages/Viewreports';
+import { ProtectedRoute, AdminRoute, GuestRoute } from './components/ProtectedRoute';
+
 function App(){
   return(
     <BrowserRouter>
     <Routes>
+      {/* Public routes */}
       <Route path='/' element={<Home/>}/>
-            <Route path='/issues' element={<ViewAllIssues/>}/>
-
+      <Route path='/issues' element={<ViewAllIssues/>}/>
       <Route path='/issue/:id' element={<ViewIssueDetail/>}/>
-      <Route path='/login' element={<Login/>}/>
-      <Route path='/signUp' element={<SignUp/>}/>
-      <Route path='/userDashboard' element={<UserDashboard/>}/>
-      <Route path='/adminDashboard' element={<AdminDashboard/>}/>
-      <Route path='/login/forgotpassword' element={<ForgotPassword/>}/>
-      <Route path='/reportissue' element={<ReportIssue/>}/>
-      <Route path = '/profile' element={<Profile/>}/>
+
+      {/* Guest only - redirect to dashboard if already logged in */}
+      <Route path='/login' element={<GuestRoute><Login/></GuestRoute>}/>
+      <Route path='/signUp' element={<GuestRoute><SignUp/></GuestRoute>}/>
+      <Route path='/login/forgotpassword' element={<GuestRoute><ForgotPassword/></GuestRoute>}/>
+
+      {/* User routes - must be logged in */}
+      <Route path='/userDashboard' element={<ProtectedRoute><UserDashboard/></ProtectedRoute>}/>
+      <Route path='/reportissue' element={<ProtectedRoute><ReportIssue/></ProtectedRoute>}/>
+      <Route path='/profile' element={<ProtectedRoute><Profile/></ProtectedRoute>}/>
+
+      {/* Admin routes - must be logged in as admin */}
+      <Route path='/adminDashboard' element={<AdminRoute><AdminDashboard/></AdminRoute>}/>
+      <Route path='/manageissues' element={<AdminRoute><ManageIssues/></AdminRoute>}/>
+      <Route path='/manageusers' element={<AdminRoute><ManageUsers/></AdminRoute>}/>
+      <Route path='/viewreports' element={<AdminRoute><ViewReports/></AdminRoute>}/>
     </Routes>
       </BrowserRouter>
   );

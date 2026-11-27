@@ -1,7 +1,14 @@
+html {
+  scroll-behavior: smooth;
+}
+
 .homeIssuesSection {
   width: 100%;
   padding: 55px 20px;
   background-color: #fafaf7;
+  box-sizing: border-box;
+
+  scroll-margin-top: 90px;
 }
 
 .homeIssuesSection .issues {
@@ -35,8 +42,8 @@
 }
 
 .homeIssuesSection .issueCard {
-  min-height: 310px;
-  padding: 28px;
+  min-height: 430px;
+  padding: 20px;
 
   display: flex;
   flex-direction: column;
@@ -45,7 +52,9 @@
   border: 1px solid #deded9;
   border-radius: 14px;
 
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .homeIssuesSection .issueCard:hover {
@@ -57,12 +66,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 42px;
+  margin-bottom: 16px;
 }
 
 .homeIssuesSection .dot {
   width: 13px;
   height: 13px;
+
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -81,22 +91,33 @@
 
 .homeIssuesSection .cardStatus {
   margin: 0;
+  color: #4b5563;
   font-size: 15px;
   font-weight: 700;
-  color: #4b5563;
+}
+
+.homeIssuesSection .issueImage {
+  width: 100%;
+  height: 170px;
+  margin-bottom: 18px;
+
+  display: block;
+  object-fit: cover;
+
+  border-radius: 10px;
 }
 
 .homeIssuesSection .issueDetails h3 {
-  margin: 0 0 16px;
-  font-size: 21px;
+  margin: 0 0 12px;
   color: #111111;
+  font-size: 21px;
 }
 
 .homeIssuesSection .issueDetails p {
-  margin: 0 0 10px;
+  margin: 0 0 9px;
+  color: #667085;
   font-size: 15px;
   line-height: 1.5;
-  color: #667085;
 }
 
 .homeIssuesSection .viewIssue {
@@ -163,19 +184,64 @@
   height: 20px;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
+  .homeIssuesSection {
+    padding: 25px 18px 50px;
+    scroll-margin-top: 85px;
+  }
+
+  .homeIssuesSection .issues {
+    max-width: 760px;
+  }
+
   .homeIssuesSection .issueGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
   .homeIssuesSection .header h2 {
     font-size: 34px;
   }
+
+  .homeIssuesSection .header p {
+    font-size: 16px;
+  }
+
+  .homeIssuesSection .issueCard {
+    min-height: 410px;
+  }
+
+  .homeIssuesSection .issueImage {
+    height: 165px;
+  }
+}
+
+@media (max-width: 700px) {
+  .homeIssuesSection .issueGrid {
+    max-width: 470px;
+    margin-left: auto;
+    margin-right: auto;
+
+    grid-template-columns: 1fr;
+  }
+
+  .homeIssuesSection .issueCard {
+    min-height: auto;
+  }
+
+  .homeIssuesSection .issueImage {
+    height: 220px;
+  }
 }
 
 @media (max-width: 560px) {
   .homeIssuesSection {
-    padding: 40px 15px;
+    padding: 20px 15px 40px;
+    scroll-margin-top: 80px;
+  }
+
+  .homeIssuesSection .header {
+    margin-bottom: 24px;
   }
 
   .homeIssuesSection .header h2 {
@@ -184,23 +250,66 @@
 
   .homeIssuesSection .header p {
     font-size: 15px;
+    line-height: 1.5;
   }
 
   .homeIssuesSection .issueGrid {
-    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .homeIssuesSection .issueCard {
-    min-height: 280px;
-    padding: 22px;
+    padding: 18px;
+    border-radius: 12px;
   }
 
-  .homeIssuesSection .issueStatus {
-    margin-bottom: 30px;
+  .homeIssuesSection .issueImage {
+    height: 190px;
+    margin-bottom: 15px;
+  }
+
+  .homeIssuesSection .issueDetails h3 {
+    font-size: 19px;
+  }
+
+  .homeIssuesSection .issueDetails p {
+    font-size: 14px;
+  }
+
+  .homeIssuesSection .viewIssue {
+    padding: 11px 14px;
+    font-size: 14px;
   }
 
   .homeIssuesSection .displayBtn {
     padding: 10px 18px;
     font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .homeIssuesSection {
+    padding: 18px 12px 34px;
+    scroll-margin-top: 75px;
+  }
+
+  .homeIssuesSection .header h2 {
+    font-size: 25px;
+  }
+
+  .homeIssuesSection .issueCard {
+    padding: 15px;
+  }
+
+  .homeIssuesSection .issueImage {
+    height: 165px;
+  }
+
+  .homeIssuesSection .issueStatus {
+    margin-bottom: 13px;
+  }
+
+  .homeIssuesSection .viewIssue,
+  .homeIssuesSection .displayBtn {
+    width: 100%;
   }
 }

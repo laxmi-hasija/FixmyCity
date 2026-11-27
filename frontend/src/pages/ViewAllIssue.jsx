@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import "../Css/ViewAllIssue.css";
 
 const ViewAllIssues = () => {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const token = localStorage.getItem("token");
+
+  const isMyFilter = searchParams.get("filter") === "my";
+  const [activeTab, setActiveTab] = useState(isMyFilter ? "my" : "all");
+
   const [issues, setIssues] = useState([]);
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -12,12 +20,18 @@ const ViewAllIssues = () => {
 
   const [loading, setLoading] = useState(true);
 
-  const getAllIssues = async () => {
+  const fetchIssues = async (tab) => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/issues"
-      );
+      setLoading(true);
+      let url = "http://localhost:5000/api/issues";
+      let headers = {};
 
+      if (tab === "my" && token) {
+        url = "http://localhost:5000/api/issues/my-issues";
+        headers = { Authorization: `Bearer ${token}` };
+      }
+
+      const response = await axios.get(url, { headers });
       setIssues(response.data.issues || []);
     } catch (error) {
       console.log(
@@ -30,8 +44,42 @@ const ViewAllIssues = () => {
   };
 
   useEffect(() => {
-    getAllIssues();
-  }, []);
+    const tabToLoad = searchParams.get("filter") === "my" ? "my" : "all";
+    setActiveTab(tabToLoad);
+    fetchIssues(tabToLoad);
+  }, [searchParams]);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    if (tab === "my") {
+      setSearchParams({ filter: "my" });
+    } else {
+      setSearchParams({});
+    }
+  };
+
+  const handleDeleteMyIssue = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this pending issue?")) {
+      return;
+    }
+
+    try {
+      await axios.delete(`http://localhost:5000/api/issues/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setIssues((prev) => prev.filter((i) => i._id !== id));
+      alert("Issue deleted successfully!");
+    } catch (error) {
+      console.log(
+        "Unable to delete issue:",
+        error.response?.data || error.message
+      );
+      alert(error.response?.data?.message || "Failed to delete issue");
+    }
+  };
 
   const filteredIssues = issues
     .filter((issue) => {
@@ -96,12 +144,33 @@ const ViewAllIssues = () => {
   return (
     <section className="viewAllIssuesPage">
       <div className="headerSection">
-        <h1>All Issues</h1>
+        <h1>{activeTab === "my" ? "My Reported Issues" : "All Issues"}</h1>
 
         <h3>
-          Browse and track reported city issues
+          {activeTab === "my"
+            ? "Browse and track all issues reported by you"
+            : "Browse and track reported city issues"}
         </h3>
       </div>
+
+      {token && (
+        <div className="issueTabs">
+          <button
+            type="button"
+            className={`issueTabBtn ${activeTab === "my" ? "active" : ""}`}
+            onClick={() => handleTabChange("my")}
+          >
+            My Issues
+          </button>
+          <button
+            type="button"
+            className={`issueTabBtn ${activeTab === "all" ? "active" : ""}`}
+            onClick={() => handleTabChange("all")}
+          >
+            All City Issues
+          </button>
+        </div>
+      )}
 
       <div className="filterSection">
         <input
@@ -252,9 +321,24 @@ const ViewAllIssues = () => {
                   </span>
                 </div>
 
-                <button className="viewIssueBtn">
-                  View Issue →
-                </button>
+                <div className="issueCardActions">
+                  <button
+                    className="viewIssueBtn"
+                    onClick={() => navigate(`/issue/${issue._id}`)}
+                  >
+                    View Issue →
+                  </button>
+
+                  {activeTab === "my" && issue.status === "Pending" && (
+                    <button
+                      type="button"
+                      className="deleteIssueCardBtn"
+                      onClick={() => handleDeleteMyIssue(issue._id)}
+                    >
+                      Delete
+                    </button>
+                  )}
+                </div>
               </div>
             ))
           )}

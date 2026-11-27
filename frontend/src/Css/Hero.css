@@ -1,150 +1,400 @@
-.hero{
-  display: flex;
-  gap:5rem;
-  padding:1rem 1.5rem;
-  align-items: center;
-
-  margin: 7rem auto 1.5rem;
-  height:100%;
-}
-.badgeIcon{
-  color: #B7E43C;
- height:20px;
- width:20px;
-  display: inline-block;
-}
-
-.heroBadge{
-  font-weight: 700;
-  border:1px solid #DCDCD7;
-  background-color: white;
-  border-radius: 999px;
-  color: #111111;
-  display: inline-flex;
-  font-size: 0.85rem;
-  align-items: center;
-  padding: 0.5rem 0.8rem;
-  gap:0.3rem;
-}
-.hero h1{
-  font-size:4.2rem;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-}
-.firstline{
-  font-size: 4rem;
-
-}
-.lastline{
-  color: #8BB51D;
-  
-}
-.hero .leftSection p {
-  color: #5F6B73;
-  font-size: 1.1rem;
-  font-weight: 400;
-  line-height: 1.6;
-  max-width: 42rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-}
-.hero .reportIssueBtn{
-background-color: #8BB51D;
-color:#111111;
-border-radius: 8px;
-
-padding:0.85rem 1.4rem;
-}
-.hero .exploreIssueBtn{
-background-color: transparent;
-}
-.hero .btn{
-  border:none;
-  display: inline-flex;
-  align-items: center;
-  gap:0.25rem;
-  color:#111111;
-  font-weight: 700;
-  cursor: pointer;
-}
-.btns{
-  display: flex;
-  gap:2rem;
-}
-.rightCard {
-  width: 42%;
-  
-}
-.cityCard{
+.heroSection {
   width: 100%;
+  padding-top: 78px;
+  background-color: #fafaf7;
+}
 
-  background-color: #FFFFFF;
-  border: 1px solid #E2E2DC;
+.heroSection .hero {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 4% 1.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.heroSection .leftSection {
+  flex: 1;
+  min-width: 0;
+}
+
+.heroSection .badgeIcon {
+  width: 20px;
+  height: 20px;
+  color: #b7e43c;
+  flex-shrink: 0;
+}
+
+.heroSection .heroBadge {
+  width: fit-content;
+  padding: 0.5rem 0.8rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  background-color: #ffffff;
+  border: 1px solid #dcdcd7;
+  border-radius: 999px;
+
+  color: #111111;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.heroSection .hero h1 {
+  margin: 1.5rem 0 0;
+
+  color: #111111;
+  font-size: clamp(3rem, 5vw, 4.2rem);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.heroSection .firstline {
+  font-size: inherit;
+}
+
+.heroSection .lastline {
+  color: #8bb51d;
+}
+
+.heroSection .leftSection > p {
+  max-width: 42rem;
+  margin: 1.3rem 0;
+
+  color: #5f6b73;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.heroSection .btns {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.heroSection .btn {
+  min-height: 48px;
+  padding: 0.8rem 1.3rem;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #111111;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.heroSection .reportIssueBtn {
+  background-color: #8bb51d;
+}
+
+.heroSection .reportIssueBtn:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.heroSection .exploreIssueBtn {
+  background-color: transparent;
+}
+
+.heroSection .exploreIssueBtn:hover {
+  color: #8bb51d;
+}
+
+.heroSection .rightCard {
+  width: 42%;
+  min-width: 380px;
+  flex-shrink: 0;
+}
+
+.heroSection .cityCard {
+  width: 100%;
+  overflow: hidden;
+
+  background-color: #ffffff;
+  border: 1px solid #e2e2dc;
   border-radius: 20px;
-  
+
   box-shadow: 0 12px 30px rgba(17, 17, 17, 0.06);
 }
-.hero .rightCardheader{
-  display:flex;
-  justify-content: space-between;
+
+.heroSection .rightCardheader {
   padding: 1rem 1.5rem;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.liveCity{
-  color:#6B7280;
+
+.heroSection .headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.heroSection .headerLeft h4 {
+  margin: 0;
+  color: #111111;
+  font-size: 1rem;
+}
+
+.heroSection .liveCity {
+  margin: 0;
+
+  color: #6b7280;
   font-size: 0.7rem;
   font-weight: 700;
 }
-.liveBadge{
+
+.heroSection .liveBadge {
+  height: fit-content;
+  padding: 0.25rem 0.55rem;
+
   display: inline-flex;
-  background-color:#F1F6DF;
-  align-items:center;
+  align-items: center;
   justify-content: center;
-  color: #6F9214;
+  gap: 0.3rem;
+
+  background-color: #f1f6df;
+  color: #6f9214;
   border-radius: 99px;
- padding:0.25rem 0.5rem;
+
   font-size: 0.75rem;
   font-weight: 600;
-  height:fit-content;
-  gap:0.3rem;
-  
 }
-.dotIcon{
-  background-color:#8BB51D;
-  margin:0;
-  padding:0;
-  height:6px;
-  width:6px;
+
+.heroSection .dotIcon {
+  width: 6px;
+  height: 6px;
+
+  background-color: #8bb51d;
   border-radius: 50%;
 }
-.hero .headerLeft{
-  display: flex;
-  flex-direction: column;
-  gap:0.25rem;
-}
-.statsAndViewMap{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 1.5rem;
-}
-.map{
+
+.heroSection .map {
+  width: 100%;
+  height: 280px;
   overflow: hidden;
 }
-.map img{
+
+.heroSection .map img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
   object-fit: cover;
-  width:100%;
-  height:100%;
-  display:block;
 }
-.viewMapContainer{
- display: flex;
- align-items: center;
-}
-.stats{
+
+.heroSection .statsAndViewMap {
+  padding: 1rem 1.5rem;
+
   display: flex;
-  gap:1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.hero .stats p{
-  color:#5F6B73;
+
+.heroSection .stats {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.heroSection .stats h4 {
+  margin: 0 0 0.2rem;
+  color: #111111;
+  font-size: 1rem;
+}
+
+.heroSection .stats p {
+  margin: 0;
+  color: #5f6b73;
   font-size: 0.7rem;
+}
+
+.heroSection .viewMapContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.heroSection .viewMapContainer h5 {
+  margin: 0;
+  color: #111111;
+}
+
+@media (max-width: 1100px) {
+  .heroSection .hero {
+    gap: 2.5rem;
+    padding-inline: 3%;
+  }
+
+  .heroSection .rightCard {
+    width: 45%;
+    min-width: 340px;
+  }
+
+  .heroSection .map {
+    height: 240px;
+  }
+}
+
+@media (max-width: 850px) {
+  .heroSection {
+    padding-top: 70px;
+  }
+
+  .heroSection .hero {
+    padding: 2rem 5% 1.5rem;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.5rem;
+  }
+
+  .heroSection .leftSection {
+    text-align: center;
+  }
+
+  .heroSection .heroBadge {
+    margin: 0 auto;
+  }
+
+  .heroSection .leftSection > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .heroSection .btns {
+    justify-content: center;
+  }
+
+  .heroSection .rightCard {
+    width: 100%;
+    max-width: 620px;
+    min-width: 0;
+    margin: 0 auto;
+  }
+
+  .heroSection .map {
+    height: 320px;
+  }
+}
+
+@media (max-width: 550px) {
+  .heroSection {
+    padding-top: 82px;
+  }
+
+  .heroSection .hero {
+    padding: 1.5rem 1rem 1rem;
+    gap: 2rem;
+  }
+
+  .heroSection .heroBadge {
+    margin: 0 auto 0.5rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .heroSection .badgeIcon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .heroSection .hero h1 {
+    margin-top: 1rem;
+    font-size: 2.6rem;
+    line-height: 1.02;
+  }
+
+  .heroSection .leftSection > p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .heroSection .btns {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .heroSection .btn {
+    width: 100%;
+  }
+
+  .heroSection .exploreIssueBtn {
+    border: 1px solid #111111;
+  }
+
+  .heroSection .rightCardheader {
+    padding: 0.9rem 1rem;
+  }
+
+  .heroSection .map {
+    height: 220px;
+  }
+
+  .heroSection .statsAndViewMap {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .heroSection .stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .heroSection .viewMapContainer {
+    justify-content: center;
+    padding-top: 0.9rem;
+    border-top: 1px solid #e2e2dc;
+  }
+}
+
+@media (max-width: 370px) {
+  .heroSection {
+    padding-top: 78px;
+  }
+
+  .heroSection .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .heroSection .heroBadge {
+    font-size: 0.65rem;
+  }
+
+  .heroSection .map {
+    height: 190px;
+  }
+
+  .heroSection .stats {
+    gap: 0.5rem;
+  }
+
+  .heroSection .stats h4 {
+    font-size: 0.9rem;
+  }
+
+  .heroSection .stats p {
+    font-size: 0.62rem;
+  }
 }

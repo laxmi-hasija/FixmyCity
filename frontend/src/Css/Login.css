@@ -1,108 +1,293 @@
-.backtoHomeBtn{
- display: flex;
-align-items: center;
-text-decoration: none;
-font-size: 1.5rem;
-margin:1rem;
-gap:0.2rem;
-color: #111111;
-font-weight:500 ;
-
-
-}
-.logoContainer{
+.displayPage {
+  min-height: 100vh;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  background-color: #fafaf7;
 }
-.pageHeader{
-  background-color: white;
+
+/* Header */
+
+.displayPage .pageHeader {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
-.displayCardContainer{
+
+.displayPage .backtoHomeBtn {
+  width: fit-content;
+  margin: 1rem 1.5rem;
+
   display: flex;
-flex: 1;
+  align-items: center;
+  gap: 0.4rem;
+
+  color: #111111;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.displayPage .backtoHomeBtn:hover {
+  color: #8bb51d;
+}
+
+.displayPage .backtoHomeBtn svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Card container */
+
+.displayPage .displayCardContainer {
+  width: 100%;
+  flex: 1;
+  padding: 2rem 1rem;
+
+  display: flex;
   justify-content: center;
   align-items: center;
 
+  box-sizing: border-box;
 }
-.displayPage{
 
-display: flex;
-flex-direction: column;
+/* Card */
 
-height: 100vh;
-  margin: auto;
+.displayPage .displayCard {
+  width: 100%;
+  max-width: 650px;
+  padding: 2.5rem 2.75rem;
 
-}
-.displayCard{
-    border: 1px solid #cbd5e1;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
-background-color: white;
-  flex-direction: column;
   display: flex;
-align-items: center;
-max-width:550px;
-width: 100%;
- text-align: center;
- padding:1.5rem;
-border-radius:12px;
+  flex-direction: column;
+  align-items: center;
 
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+
+  text-align: center;
+  box-sizing: border-box;
 }
-.label{
+
+/* Logo */
+
+.displayPage .logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  margin-bottom: 0.35rem;
+}
+
+.displayPage .logoContainer h2 {
+  margin: 0;
+  color: #111111;
+  font-size: 2rem;
+}
+
+.displayPage .mapIcon {
+  width: 31px;
+  height: 31px;
+  color: #8bb51d;
+}
+
+/* Headings */
+
+.displayPage .displayheading {
+  margin: 0.25rem 0;
+  color: #111111;
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+
+.displayPage .subHeading {
+  margin: 0 0 1rem;
+  color: #52606d;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+/* Form */
+
+.displayPage .form {
+  width: 100%;
+  margin-top: 1.25rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.displayPage .formFields {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.displayPage .formField {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
   text-align: left;
 }
-.displayheading{
-  font-size:2.75rem;
-  margin-bottom: 0.25rem;
-}
-.subHeading{
- font-size: 22px;
-}
-.formField{
-  display: flex;
-  flex-direction: column;
-  gap:0.25rem;
-  
-}
-input{
-  width:400px;
 
-}
-.formFields{
-  display: flex;
-  flex-direction: column;
-  gap:1rem;
-}
-.form {
-  margin:1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap:1.25rem;
+.displayPage .label {
+  color: #111111;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-.label{
-  font-size: 1.1rem;
-}
-input{
-  font-size: 1.1rem;
-  padding:0.5rem 0.5rem;
-    border: 1px solid #cbd5e1;
-border-radius: 8px;
+.displayPage input {
+  width: 100%;
+  padding: 0.85rem 1rem;
 
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
 
+  color: #111111;
+  background-color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+
+  box-sizing: border-box;
 }
-input::placeholder{
-  font-weight: 500;
+
+.displayPage input::placeholder {
+  color: #94a3b8;
 }
-.btn{
-  font-size:1.2rem ;
-  border:none;
-  background-color: #8BB51D;
-  padding:0.5rem;
-  border-radius:12px;
+
+.displayPage input:focus {
+  border-color: #8bb51d;
+  box-shadow: 0 0 0 3px rgba(139, 181, 29, 0.15);
+}
+
+/* Button */
+
+.displayPage .btn {
+  width: 100%;
+  padding: 0.8rem;
+
+  border: none;
+  border-radius: 10px;
+
+  background-color: #8bb51d;
+  color: #111111;
+
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
-
-
 }
-.forgotPassword{
-  margin-top:0.2rem;
+
+.displayPage .btn:hover {
+  background-color: #7da318;
+}
+
+.displayPage .btn:disabled {
+  background-color: #b7c98a;
+  cursor: not-allowed;
+}
+
+/* Forgot password */
+
+.displayPage .forgotPassword {
+  margin-top: 0.2rem;
+  text-align: right;
+}
+
+.displayPage .forgotPassword a {
+  color: #6f9217;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Bottom login/signup text */
+
+.displayPage .loginFooter,
+.displayPage .signupFooter {
+  margin-top: 0.3rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+
+  color: #111111;
+  font-size: 0.95rem;
+}
+
+.displayPage .loginFooter a,
+.displayPage .signupFooter a {
+  color: #6f9217;
+  font-weight: 700;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .displayPage .displayCard {
+    max-width: 560px;
+    padding: 2rem;
+  }
+
+  .displayPage .displayheading {
+    font-size: 2.3rem;
+  }
+
+  .displayPage .subHeading {
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+  .displayPage .backtoHomeBtn {
+    margin: 0.85rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .displayPage .displayCardContainer {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .displayPage .displayCard {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .displayPage .displayheading {
+    font-size: 2rem;
+  }
+
+  .displayPage .subHeading {
+    font-size: 0.95rem;
+  }
+
+  .displayPage .logoContainer h2 {
+    font-size: 1.6rem;
+  }
+
+  .displayPage .mapIcon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .displayPage input {
+    padding: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .displayPage .loginFooter,
+  .displayPage .signupFooter {
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+  }
 }

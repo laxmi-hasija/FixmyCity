@@ -20,6 +20,7 @@ const IssueSchema = new mongoose.Schema({
   },
   image:{
     type:String,
+    required: [true, "Issue image is required"],
   },
   status:{
     type:String,

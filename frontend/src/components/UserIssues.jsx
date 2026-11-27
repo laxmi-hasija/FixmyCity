@@ -1,7 +1,9 @@
 import "../Css/UserIssues.css";
+import { useNavigate } from "react-router-dom";
 import garbage from "../assets/garbageOverflow.png";
 
-export default function UserIssues({ issues }) {
+export default function UserIssues({ issues, onDeleteIssue }) {
+  const navigate = useNavigate();
   const recentIssues = issues.slice(0, 3);
 
   return (
@@ -9,7 +11,7 @@ export default function UserIssues({ issues }) {
       <div className="userIssues">
         <div className="issueHeader">
           <h3>My Recent Issues</h3>
-          <button>View All</button>
+          <button onClick={() => navigate("/issues?filter=my")}>View All</button>
         </div>
 
         <div className="userissueGrid">
@@ -36,7 +38,25 @@ export default function UserIssues({ issues }) {
                 </p>
               </div>
 
-              <button>View Details</button>
+              <div className="userissueActions">
+                <button
+                  type="button"
+                  className="viewDetailsBtn"
+                  onClick={() => navigate(`/issue/${userissue._id}`)}
+                >
+                  View Details
+                </button>
+
+                {userissue.status === "Pending" && onDeleteIssue && (
+                  <button
+                    type="button"
+                    className="deletePendingBtn"
+                    onClick={() => onDeleteIssue(userissue._id)}
+                  >
+                    Delete
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

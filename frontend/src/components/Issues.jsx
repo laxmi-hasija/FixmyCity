@@ -58,6 +58,14 @@ function Issue() {
                   </p>
                 </div>
 
+                {issue.image && (
+                  <img
+                    className="issueImage"
+                    src={`http://localhost:5000${issue.image}`}
+                    alt={issue.title}
+                  />
+                )}
+
                 <div className="issueDetails">
                   <h3>{issue.title}</h3>
 

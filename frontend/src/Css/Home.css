@@ -1,0 +1,20 @@
+.homePage {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.homePage #home,
+.homePage #issues,
+.homePage #howitworks,
+.homePage #about {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 850px) {
+  .homePage #home,
+  .homePage #issues,
+  .homePage #howitworks,
+  .homePage #about {
+    scroll-margin-top: 75px;
+  }
+}

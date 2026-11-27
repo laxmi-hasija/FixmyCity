@@ -1,71 +1,333 @@
-.navbar{
-  display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height:5rem;
-    padding:1rem;
-   
- position: fixed;
- top:0;
+.navbarSection {
+  position: fixed;
+  top: 0;
   left: 0;
-  width: 100%;
   z-index: 1000;
-  background-color: #F7F7F3;
 
-}
-.logo{
-  display:flex;
-  align-items: center;
-  color: #171717;
-  text-decoration: none;
-  gap:0.3rem;
+  width: 100%;
 
+  background-color: #fafaf7;
+  border-bottom: 1px solid #deded9;
 }
-.h2{
-  padding: 0;
+
+.navbarSection .navbar {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 78px;
+  margin: 0 auto;
+  padding: 14px 4%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Logo */
+
+.navbarSection .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #111111;
   text-decoration: none;
+  flex-shrink: 0;
 }
-.navigation a{
- text-decoration: none;
- color: #666660;
- 
-}
-.navigation{
-  display: flex;
-  gap:2rem;
-}
-.navbar .loginBtn{
-border: none;
-background-color: transparent;
-font-weight: 600;
-font-size: 1rem;
-text-decoration: none;
-color: #171717;
-}
-.navbar .reportBtn{
-  color: #FFFFFF;
-  background-color: #171717;
-  border: none;
-  border-radius: 10px;
-  padding:0.8rem 1rem;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  font-weight: 600;
-}
-.navbar .btns{
-  display: flex;
-  gap:1.25rem;
-  align-items: center;
-}
-.logoContainer{
-  background-color: #B7E43C;
-  width:42px;
-  height: 42px;
-  border-radius: 50%;
+
+.navbarSection .logoContainer {
+  width: 38px;
+  height: 38px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-   font-size:30px;
-  
+
+  background-color: #8bb51d;
+  border-radius: 10px;
+}
+
+.navbarSection .mapIcon {
+  width: 22px;
+  height: 22px;
+  color: #111111;
+}
+
+.navbarSection .logo h2 {
+  margin: 0;
+
+  color: #111111;
+  font-size: 25px;
+}
+
+/* Desktop menu wrapper */
+
+.navbarSection .mobileMenu {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Navigation */
+
+.navbarSection .navigation {
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbarSection .navigation a {
+  position: relative;
+
+  color: #333333;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.navbarSection .navigation a:hover {
+  color: #8bb51d;
+}
+
+.navbarSection .navigation a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 0;
+  height: 2px;
+
+  background-color: #8bb51d;
+  transition: width 0.3s ease;
+}
+
+.navbarSection .navigation a:hover::after {
+  width: 100%;
+}
+
+/* Navbar buttons */
+
+.navbarSection .navbarButtons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  flex-shrink: 0;
+}
+
+.navbarSection .loginBtn {
+  padding: 10px 18px;
+
+  color: #111111;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.navbarSection .loginBtn:hover {
+  color: #8bb51d;
+}
+
+.navbarSection .reportBtn {
+  padding: 11px 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border: none;
+  border-radius: 9px;
+
+  background-color: #8bb51d;
+  color: #111111;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.navbarSection .reportBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.navbarSection .reportBtn:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* Hamburger hidden on desktop */
+
+.navbarSection .hamburgerBtn {
+  display: none;
+
+  padding: 7px;
+
+  border: none;
+  background-color: transparent;
+  color: #111111;
+
+  cursor: pointer;
+}
+
+.navbarSection .hamburgerBtn svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Small laptop */
+
+@media (max-width: 1050px) {
+  .navbarSection .navbar {
+    padding-inline: 3%;
+    gap: 20px;
+  }
+
+  .navbarSection .navigation {
+    gap: 20px;
+  }
+
+  .navbarSection .navigation a {
+    font-size: 14px;
+  }
+
+  .navbarSection .reportBtn {
+    padding: 10px 14px;
+  }
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 850px) {
+  .navbarSection {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+  }
+
+  .navbarSection .navbar {
+    min-height: 70px;
+    padding: 14px 20px;
+
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .navbarSection .hamburgerBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbarSection .mobileMenu {
+    width: 100%;
+    max-height: 0;
+    flex-basis: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+
+    overflow: hidden;
+    opacity: 0;
+
+    background-color: #fafaf7;
+
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      padding 0.35s ease;
+  }
+
+  .navbarSection .mobileMenu.menuOpen {
+    max-height: 500px;
+    padding: 18px 0 8px;
+    opacity: 1;
+  }
+
+  .navbarSection .navigation {
+    width: 100%;
+    margin: 0;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .navbarSection .navigation a {
+    width: 100%;
+    padding: 13px 4px;
+
+    border-bottom: 1px solid #e5e5df;
+
+    font-size: 15px;
+  }
+
+  .navbarSection .navigation a::after {
+    display: none;
+  }
+
+  .navbarSection .navbarButtons {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .navbarSection .loginBtn,
+  .navbarSection .reportBtn {
+    width: 100%;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbarSection .loginBtn {
+    border: 1px solid #111111;
+    border-radius: 9px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .navbarSection .navbar {
+    padding: 12px 15px;
+  }
+
+  .navbarSection .logoContainer {
+    width: 34px;
+    height: 34px;
+  }
+
+  .navbarSection .mapIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .navbarSection .logo h2 {
+    font-size: 20px;
+  }
+
+  .navbarSection .hamburgerBtn svg {
+    width: 25px;
+    height: 25px;
+  }
 }

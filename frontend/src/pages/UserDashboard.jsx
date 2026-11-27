@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+import "../Css/UserDashboard.css";
+
 import UserNav from "../components/UserNav";
 import UserWelcomeSection from "../components/UserWelcomeSection";
 import UserStats from "../components/UserStats";
@@ -25,7 +27,7 @@ function UserDashboard() {
         }
       );
 
-      setIssues(response.data.issues);
+      setIssues(response.data.issues || []);
     } catch (error) {
       console.log(
         "Unable to fetch issues:",
@@ -35,23 +37,53 @@ function UserDashboard() {
   };
 
   useEffect(() => {
-    const savedUser = JSON.parse(localStorage.getItem("user"));
-    setUser(savedUser);
+    const savedUser = localStorage.getItem("user");
+
+    if (savedUser) {
+      setUser(JSON.parse(savedUser));
+    }
 
     fetchMyIssues();
   }, []);
+
+  const handleDeleteIssue = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this pending issue?")) {
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("token");
+      await axios.delete(`http://localhost:5000/api/issues/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setIssues((prev) => prev.filter((issue) => issue._id !== id));
+      alert("Issue deleted successfully!");
+    } catch (error) {
+      console.log(
+        "Unable to delete issue:",
+        error.response?.data || error.message
+      );
+      alert(
+        error.response?.data?.message || "Failed to delete issue"
+      );
+    }
+  };
 
   return (
     <section className="userDashboard">
       <UserNav />
 
-      <UserWelcomeSection user={user} />
+      <main className="userDashboardContent">
+    <UserWelcomeSection user={user}/>
+        <UserStats issues={issues} />
 
-      <UserStats issues={issues} />
+        <UserIssues issues={issues} onDeleteIssue={handleDeleteIssue} />
 
-      <UserIssues issues={issues} />
-
-      <UserReportIssue />
+        <UserReportIssue />
+      </main>
 
       <UserFooter />
     </section>

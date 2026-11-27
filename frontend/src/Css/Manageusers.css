@@ -1,0 +1,291 @@
+
+.manage-users {
+  min-height: 100vh;
+  background: #f7f7f4;
+  padding: 35px 5%;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.users-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.users-header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.users-header p {
+  color: #777;
+  font-size: 17px;
+}
+
+/* Statistics */
+
+.users-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.user-stat-card {
+  background: #fff;
+  border: 1px solid #deded9;
+  border-radius: 16px;
+  padding: 25px 30px;
+}
+
+.user-stat-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.user-stat-card h2 {
+  font-size: 38px;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Users Section */
+
+.users-section {
+  max-width: 1200px;
+  margin: 65px auto 0;
+}
+
+.users-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.users-title h2 {
+  font-size: 28px;
+}
+
+.users-title span {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Search and Filters */
+
+.users-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.users-controls input,
+.users-controls select {
+  padding: 13px 16px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.users-controls input {
+  flex: 1;
+}
+
+.users-controls select {
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.users-controls input:focus,
+.users-controls select:focus {
+  border-color: #111;
+}
+
+/* Table */
+
+.users-table-container {
+  background: #fff;
+  border: 1px solid #deded9;
+  border-radius: 15px;
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.users-table th {
+  background: #f1f1ed;
+  padding: 18px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.users-table td {
+  padding: 18px 16px;
+  border-top: 1px solid #eee;
+  font-size: 14px;
+}
+
+/* User Name */
+
+.user-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ededeb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* Role Badge */
+
+.role-badge {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.role-badge.admin {
+  background: #e8e8e8;
+  color: #111;
+}
+
+.role-badge.citizen {
+  background: #efefef;
+  color: #555;
+}
+
+/* Status */
+
+.user-status {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user-status.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.user-status.blocked {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Actions */
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-actions button {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.block-btn {
+  background: #111;
+  color: #fff;
+}
+
+.block-btn:hover {
+  background: #333;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-btn:hover {
+  background: #fecaca;
+}
+
+/* Empty State */
+
+.no-users {
+  text-align: center;
+  padding: 35px !important;
+  color: #777;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .users-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .users-section {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-users {
+    padding: 25px 15px;
+  }
+
+  .users-header h1 {
+    font-size: 25px;
+  }
+
+  .users-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .user-stat-card {
+    padding: 18px;
+  }
+
+  .user-stat-card h3 {
+    font-size: 14px;
+  }
+
+  .user-stat-card h2 {
+    font-size: 30px;
+  }
+
+  .users-title h2 {
+    font-size: 23px;
+  }
+
+  .users-controls {
+    flex-direction: column;
+  }
+
+  .users-controls select {
+    width: 100%;
+  }
+}

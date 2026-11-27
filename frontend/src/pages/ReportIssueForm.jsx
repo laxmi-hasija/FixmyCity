@@ -1,5 +1,5 @@
 import "../Css/ReportIssue.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaCamera, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
@@ -15,6 +15,43 @@ export default function ReportIssue() {
   });
 
   const [imagePreview, setImagePreview] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const [isBlocked, setIsBlocked] = useState(false);
+  const [checkingStatus, setCheckingStatus] = useState(true);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please login to report an issue.");
+      navigate("/login");
+      return;
+    }
+
+    const checkUserStatus = async () => {
+      try {
+        const response = await axios.get("http://localhost:5000/api/users/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const liveUser = response.data.user;
+        localStorage.setItem("user", JSON.stringify(liveUser));
+
+        if ((liveUser.status || "").toLowerCase() === "blocked") {
+          setIsBlocked(true);
+        }
+      } catch (error) {
+        console.error("Error checking user status:", error);
+      } finally {
+        setCheckingStatus(false);
+      }
+    };
+
+    checkUserStatus();
+  }, [navigate]);
 
   const handleChange = (e) => {
     setIssueReport({
@@ -32,28 +69,50 @@ export default function ReportIssue() {
         image: file,
       });
 
+      setImageError("");
       setImagePreview(URL.createObjectURL(file));
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isBlocked) {
+      alert("Your account has been blocked by the admin. You cannot report complaints.");
+      return;
+    }
+
     const token = localStorage.getItem("token");
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+    if (!token) {
+      alert("Please login to report an issue.");
+      navigate("/login");
+      return;
+    }
+
+    if ((user.status || "").toLowerCase() === "blocked") {
+      alert("Your account has been blocked by the admin. You cannot report complaints.");
+      return;
+    }
+
+    if (!issueReport.image) {
+      setImageError("Image is required to report an issue.");
+      alert("Please upload an image of the issue.");
+      return;
+    }
+
+    setIsSubmitting(true);
 
     const formData = new FormData();
-
     formData.append("title", issueReport.title);
     formData.append("category", issueReport.category);
     formData.append("description", issueReport.description);
     formData.append("location", issueReport.location);
+    formData.append("image", issueReport.image);
 
-    if (issueReport.image) {
-      formData.append("image", issueReport.image);
-    }
-
-    axios
-      .post(
+    try {
+      const response = await axios.post(
         "http://localhost:5000/api/issues",
         formData,
         {
@@ -61,36 +120,65 @@ export default function ReportIssue() {
             Authorization: `Bearer ${token}`,
           },
         }
-      )
-      .then((response) => {
-        console.log(response.data);
+      );
 
-        alert(response.data.message);
+      alert(response.data.message || "Issue reported successfully!");
 
-        setIssueReport({
-          title: "",
-          category: "",
-          description: "",
-          location: "",
-          image: null,
-        });
-
-        setImagePreview(null);
-         navigate("/userDashboard");
-      })
-      .catch((error) => {
-        console.log(
-          error.response?.data || error.message
-        );
-
-        alert(
-          error.response?.data?.message ||
-            error.message ||
-            "Unable to submit issue"
-        );
+      setIssueReport({
+        title: "",
+        category: "",
+        description: "",
+        location: "",
+        image: null,
       });
-     
+
+      setImagePreview(null);
+      setImageError("");
+      navigate("/userDashboard");
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+      alert(
+        error.response?.data?.message ||
+          error.message ||
+          "Unable to submit issue"
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  if (checkingStatus) {
+    return (
+      <section className="reportPage">
+        <div className="reportContainer" style={{ textAlign: "center", padding: "60px 20px" }}>
+          <h2>Checking account permissions...</h2>
+        </div>
+      </section>
+    );
+  }
+
+  if (isBlocked) {
+    return (
+      <section className="reportPage">
+        <div className="reportContainer">
+          <div className="blockedNoticeCard">
+            <div className="blockedNoticeIcon">⚠️</div>
+            <h2>Account Suspended</h2>
+            <p>
+              Your account has been blocked by the administrator. You are not allowed to report new complaints.
+            </p>
+            <button
+              type="button"
+              className="backDashboardBtn"
+              onClick={() => navigate("/userDashboard")}
+            >
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="reportPage">
@@ -203,11 +291,13 @@ export default function ReportIssue() {
           </div>
 
           <div className="formGroup">
-            <label>Upload Image</label>
+            <label>
+              Upload Image <span className="requiredMark">*</span>
+            </label>
 
             <label
               htmlFor="issueImage"
-              className="imageUpload"
+              className={`imageUpload ${imageError ? "imageUploadError" : ""}`}
             >
               {imagePreview ? (
                 <img
@@ -219,7 +309,7 @@ export default function ReportIssue() {
                   <FaCamera />
 
                   <span>
-                    Upload an image
+                    Upload an image (Required)
                   </span>
 
                   <small>
@@ -228,6 +318,10 @@ export default function ReportIssue() {
                 </>
               )}
             </label>
+
+            {imageError && (
+              <p className="errorMessage">{imageError}</p>
+            )}
 
             <input
               type="file"
@@ -242,8 +336,9 @@ export default function ReportIssue() {
           <button
             type="submit"
             className="submitIssue"
+            disabled={isSubmitting}
           >
-            Submit Issue
+            {isSubmitting ? "Submitting Issue..." : "Submit Issue"}
           </button>
         </form>
       </div>

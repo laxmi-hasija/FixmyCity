@@ -1,16 +1,35 @@
 import { FaRegCopyright } from "react-icons/fa";
-import '../Css/UserFooter.css';
+import { Link } from "react-router-dom";
+import "../Css/UserFooter.css";
+
 export default function UserFooter() {
   return (
     <footer className="userFooter">
-      <p><FaRegCopyright/> 2026 FixMyCity. Together, we can make our city better.</p>
+      <p className="userFooterText">
+        <FaRegCopyright />
 
-      <div className="footerLinks">
-        <a href="/home">Home</a>
-        <a href="/issues">Issues</a>
-        <a href="/report-issue">Report Issue</a>
-        <a href="/profile">Profile</a>
-      </div>
+        <span>
+          2026 FixMyCity. Together, we can make our city better.
+        </span>
+      </p>
+
+      <nav className="footerLinks">
+        <a href="#welcomeSection">
+          Home
+        </a>
+
+        <a href="#userIssues">
+          My Issues
+        </a>
+
+        <a href="#reportIssue">
+          Report Issue
+        </a>
+
+        <Link to="/profile">
+          Profile
+        </Link>
+      </nav>
     </footer>
   );
 }

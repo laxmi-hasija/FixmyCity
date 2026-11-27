@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import mapImage from "../assets/mapImage.jpg";
 import "../Css/Hero.css";
 
-function Hero() {
+function Hero({ stats }) {
   const navigate = useNavigate();
 
   const handleExploreIssues = () => {
@@ -20,7 +20,7 @@ function Hero() {
   };
 
   return (
-    <section id="home">
+    <section id="home" className="heroSection">
       <div className="hero">
         <div className="leftSection">
           <div className="heroBadge">
@@ -96,13 +96,13 @@ function Hero() {
             <div className="statsAndViewMap">
               <div className="stats">
                 <div>
-                  <h4>24</h4>
+                  <h4>{stats.activeIssues}</h4>
                   <p>Active Issues</p>
                 </div>
 
                 <div>
-                  <h4>68%</h4>
-                  <p>Resolved this month</p>
+                  <h4>{stats.resolutionRate}%</h4>
+                  <p>Resolution Rate</p>
                 </div>
               </div>
 

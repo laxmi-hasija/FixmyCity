@@ -4,12 +4,14 @@ const cors = require("cors");
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const issueRoutes = require("./routes/IssueRoutes");
+const userRoutes = require("./routes/userRoutes");
 const app = express();
 const path = require("path");
 app.use(cors());
 app.use(express.json());
 connectDB();
 app.use("/api/issues", issueRoutes);
+app.use("/api/users", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("FixMyCity Backend is Running 🚀");

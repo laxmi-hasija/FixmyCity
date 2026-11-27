@@ -1,63 +1,381 @@
 .userNavbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
   width: 100%;
-  height: 72px;
+  min-height: 76px;
+  padding: 0 64px;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 30px;
 
-  padding: 0 40px;
-  box-sizing: border-box;
-
-  background-color: #f7f7f3;
+  background-color: #fafaf7;
   border-bottom: 1px solid #deded8;
+  box-sizing: border-box;
 }
 
-.userNavbar .logo {
-  font-size: 24px;
-  font-weight: 700;
-  color: #111111;
-}
+/* Logo */
 
-.usernavLinks {
+.userNavbar .userLogo {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 13px;
+
+  color: #111111;
+  text-decoration: none;
+  flex-shrink: 0;
 }
 
-.usernavLinks a {
-  text-decoration: none;
-  color: #111111;
+.userNavbar .userLogoIconBox {
+  width: 50px;
+  height: 50px;
 
-  font-size: 15px;
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #8bb51d;
+  border-radius: 12px;
+}
+
+.userNavbar .userLogoIcon {
+  width: 27px;
+  height: 27px;
+
+  color: #111111;
+  stroke-width: 2.3;
+}
+
+.userNavbar .userLogoText {
+  color: #111111;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Desktop menu wrapper */
+
+.userNavbar .userMobileMenu {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Navigation links */
+
+.userNavbar .usernavLinks {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.userNavbar .usernavLinks a {
+  position: relative;
+
+  color: #111111;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
 
   transition: color 0.2s ease;
 }
 
-.usernavLinks a:hover {
-  color: #8dbb16;
+.userNavbar .usernavLinks a:hover {
+  color: #78a00f;
 }
 
+.userNavbar .usernavLinks a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+
+  width: 0;
+  height: 2px;
+
+  background-color: #8bb51d;
+  transition: width 0.2s ease;
+}
+
+.userNavbar .usernavLinks a:hover::after {
+  width: 100%;
+}
+
+/* Report Issue button */
+
 .userNavbar .reportBtn {
+  padding: 14px 22px;
+
   display: flex;
   align-items: center;
-  gap: 8px;
- text-decoration: none;
-  padding: 11px 18px;
+  justify-content: center;
+  gap: 9px;
 
-  border: none;
-  border-radius: 7px;
-
-  background-color: #8dbb16;
+  background-color: #8bb51d;
   color: #111111;
 
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: 11px;
+  text-decoration: none;
 
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.userNavbar .reportBtn:hover {
+  background-color: #7da318;
+  transform: translateY(-1px);
+}
+
+.userNavbar .reportBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Hamburger hidden on desktop */
+
+.userNavbar .userMenuBtn {
+  display: none;
+
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: #111111;
   cursor: pointer;
 }
 
-.userNavbar button:hover {
-  background-color: #7da914;
+.userNavbar .userMenuBtn svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Dashboard spacing because navbar is fixed */
+
+#welcomeSection {
+  padding-top: 76px;
+}
+
+/* Anchor scroll position */
+
+#welcomeSection,
+#userIssues,
+#reportIssue {
+  scroll-margin-top: 90px;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .userNavbar {
+    padding: 0 28px;
+  }
+
+  .userNavbar .usernavLinks {
+    gap: 24px;
+  }
+
+  .userNavbar .usernavLinks a {
+    font-size: 14px;
+  }
+
+  .userNavbar .userLogoText {
+    font-size: 24px;
+  }
+
+  .userNavbar .userLogoIconBox {
+    width: 44px;
+    height: 44px;
+  }
+
+  .userNavbar .userLogoIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .userNavbar .reportBtn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile hamburger layout */
+
+@media (max-width: 760px) {
+  .userNavbar {
+    min-height: 70px;
+    padding: 12px 18px;
+  }
+
+  .userNavbar .userLogo {
+    gap: 10px;
+  }
+
+  .userNavbar .userLogoText {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .userNavbar .userLogoIconBox {
+    width: 41px;
+    height: 41px;
+    border-radius: 10px;
+  }
+
+  .userNavbar .userLogoIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .userNavbar .userMenuBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .userNavbar .userMobileMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    padding: 0 18px;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+
+    background-color: #fafaf7;
+    border-bottom: 1px solid #deded8;
+    box-shadow: 0 10px 20px rgba(17, 17, 17, 0.08);
+
+    box-sizing: border-box;
+  }
+
+  .userNavbar .userMobileMenu.userMenuOpen {
+    display: flex;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .userNavbar .usernavLinks {
+    position: static;
+    transform: none;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .userNavbar .usernavLinks a {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  .userNavbar .usernavLinks a::after {
+    display: none;
+  }
+
+  .userNavbar .reportBtn {
+    width: 100%;
+    padding: 13px 18px;
+  }
+
+  #welcomeSection {
+    padding-top: 70px;
+  }
+
+  #welcomeSection,
+  #userIssues,
+  #reportIssue {
+    scroll-margin-top: 85px;
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 420px) {
+  .userNavbar {
+    padding: 11px 14px;
+  }
+
+  .userNavbar .userLogoText {
+    font-size: 19px;
+  }
+
+  .userNavbar .userLogoIconBox {
+    width: 38px;
+    height: 38px;
+  }
+
+  .userNavbar .userLogoIcon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .userNavbar .userMenuBtn svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .userNavbar .userMobileMenu {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+
+/* Logout Button */
+.userNavBottomActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userLogoutBtn {
+  padding: 8px 20px;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  background: transparent;
+  color: #ef4444;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.userLogoutBtn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .userNavBottomActions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .userLogoutBtn {
+    width: 100%;
+  }
 }

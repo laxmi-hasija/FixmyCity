@@ -20,7 +20,8 @@ const signup = async (req, res) => {
     const user = await User.create({
       name,
       email,
-      password: hashPassword
+      password: hashPassword,
+      role: "citizen"
     });
 
     res.status(201).json({
@@ -28,10 +29,12 @@ const signup = async (req, res) => {
       user: {
         id: user._id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role
       }
     });
   } catch (error) {
+    console.error("Signup Error:", error.message);
     res.status(500).json({
       message: "Server Error"
     });
@@ -59,27 +62,49 @@ const login = async (req, res) => {
         message: "Invalid password"
       });
     }
+
+    // Check if the user is blocked
+    if ((existingUser.status || "").toLowerCase() === "blocked") {
+      return res.status(403).json({
+        message: "Your account has been blocked by the administrator.",
+      });
+    }
+
+    // Determine role (use saved role or identify by admin in email)
+    const role =
+      existingUser.role ||
+      (existingUser.email.toLowerCase().includes("admin")
+        ? "admin"
+        : "citizen");
+
+    // If role is detected as admin and not yet saved in DB, update it
+    if (role === "admin" && existingUser.role !== "admin") {
+      existingUser.role = "admin";
+      await existingUser.save();
+    }
+
     const token = jwt.sign(
-  { id: existingUser._id },
-  process.env.JWT_SECRET_KEY,
-  { expiresIn: "1d" }
-);
+      { id: existingUser._id, role },
+      process.env.JWT_SECRET_KEY,
+      { expiresIn: "1d" }
+    );
 
- return res.status(200).json({
-  message: "Login successful",
-  token,
-  user: {
-    id: existingUser._id,
-    name: existingUser.name,
-    email: existingUser.email
-  }});
+    return res.status(200).json({
+      message: "Login successful",
+      token,
+      user: {
+        id: existingUser._id,
+        name: existingUser.name,
+        email: existingUser.email,
+        role,
+        status: existingUser.status || "Active"
+      }
+    });
   } catch (error) {
-    res.status(500).json({
+    console.error("Login Error:", error.message);
+    return res.status(500).json({
       message: "Server Error"
-     
-
-    },
-   console.log(error.response?.data || error.message));
+    });
   }
 };
 
