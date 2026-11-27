@@ -66,10 +66,6 @@ function UserNav() {
           <a href="#reportIssue" onClick={closeMenu}>
             Report Issue
           </a>
-
-          <Link to="/profile" onClick={closeMenu}>
-            Profile
-          </Link>
         </div>
 
         <div className="userNavBottomActions">

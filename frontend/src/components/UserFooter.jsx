@@ -1,5 +1,4 @@
 import { FaRegCopyright } from "react-icons/fa";
-import { Link } from "react-router-dom";
 import "../Css/UserFooter.css";
 
 export default function UserFooter() {
@@ -25,10 +24,6 @@ export default function UserFooter() {
         <a href="#reportIssue">
           Report Issue
         </a>
-
-        <Link to="/profile">
-          Profile
-        </Link>
       </nav>
     </footer>
   );
