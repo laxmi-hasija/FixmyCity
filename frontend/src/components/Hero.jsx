@@ -105,11 +105,6 @@ function Hero({ stats }) {
                   <p>Resolution Rate</p>
                 </div>
               </div>
-
-              <div className="viewMapContainer">
-                <h5>View Map</h5>
-                <ArrowUpRight />
-              </div>
             </div>
           </div>
         </div>
