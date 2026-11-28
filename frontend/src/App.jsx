@@ -6,7 +6,6 @@ import ViewAllIssues from './pages/ViewAllIssue';
 import Login from './pages/Auth/Login';
 import SignUp from './pages/Auth/SignUp';
 import UserDashboard from './pages/UserDashboard';
-import ForgotPassword from './components/ForgotPassword';
 import ReportIssue from './pages/ReportIssueForm';
 import Profile from './pages/Profile';
 import AdminDashboard from './pages/AdminDashboard';
@@ -41,8 +40,6 @@ function App() {
         <Route path='/login' element={<Login />} />
         <Route path='/signUp' element={<SignUp />} />
         <Route path='/signup' element={<SignUp />} />
-        <Route path='/login/forgotpassword' element={<ForgotPassword />} />
-        <Route path='/forgotpassword' element={<ForgotPassword />} />
 
         {/* Citizen routes - Only logged in citizens (Admins redirected to /adminDashboard) */}
         <Route

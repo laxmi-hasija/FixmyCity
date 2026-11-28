@@ -128,12 +128,6 @@ function Login() {
                   onChange={handlePassword}
                   required
                 />
-
-                <div className="forgotPassword">
-                  <Link to="/forgotpassword">
-                    Forgot Password?
-                  </Link>
-                </div>
               </div>
             </div>
 
