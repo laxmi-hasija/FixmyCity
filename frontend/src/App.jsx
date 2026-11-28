@@ -17,7 +17,6 @@ import {
   ProtectedRoute,
   AdminRoute,
   CitizenRoute,
-  GuestRoute,
   FallbackRoute,
 } from './components/ProtectedRoute';
 
@@ -38,47 +37,12 @@ function App() {
           element={<Navigate to='/issues?filter=my' replace />}
         />
 
-        {/* Guest only - If already logged in, redirects to your dashboard */}
-        <Route
-          path='/login'
-          element={
-            <GuestRoute>
-              <Login />
-            </GuestRoute>
-          }
-        />
-        <Route
-          path='/signUp'
-          element={
-            <GuestRoute>
-              <SignUp />
-            </GuestRoute>
-          }
-        />
-        <Route
-          path='/signup'
-          element={
-            <GuestRoute>
-              <SignUp />
-            </GuestRoute>
-          }
-        />
-        <Route
-          path='/login/forgotpassword'
-          element={
-            <GuestRoute>
-              <ForgotPassword />
-            </GuestRoute>
-          }
-        />
-        <Route
-          path='/forgotpassword'
-          element={
-            <GuestRoute>
-              <ForgotPassword />
-            </GuestRoute>
-          }
-        />
+        {/* Auth routes - Always accessible */}
+        <Route path='/login' element={<Login />} />
+        <Route path='/signUp' element={<SignUp />} />
+        <Route path='/signup' element={<SignUp />} />
+        <Route path='/login/forgotpassword' element={<ForgotPassword />} />
+        <Route path='/forgotpassword' element={<ForgotPassword />} />
 
         {/* Citizen routes - Only logged in citizens (Admins redirected to /adminDashboard) */}
         <Route
