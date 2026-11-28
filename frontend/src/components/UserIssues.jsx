@@ -1,7 +1,7 @@
 import "../Css/UserIssues.css";
 import { useNavigate } from "react-router-dom";
 import garbage from "../assets/garbageOverflow.png";
-import API_URL from "../utils/api";
+import API_URL, { getImageUrl } from "../utils/api";
 
 export default function UserIssues({ issues, onDeleteIssue }) {
   const navigate = useNavigate();
@@ -23,7 +23,7 @@ export default function UserIssues({ issues, onDeleteIssue }) {
               <div>
               {userissue.image && (
   <img
-    src={`${API_URL}${userissue.image}`}
+    src={getImageUrl(userissue.image)}
     alt={userissue.title}
   />
 )}

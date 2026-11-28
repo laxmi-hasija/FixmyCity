@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import API_URL from "../utils/api";
+import API_URL, { getImageUrl } from "../utils/api";
 
 function Issue() {
   const [issues, setIssues] = useState([]);
@@ -62,7 +62,7 @@ function Issue() {
                 {issue.image && (
                   <img
                     className="issueImage"
-                    src={`${API_URL}${issue.image}`}
+                    src={getImageUrl(issue.image)}
                     alt={issue.title}
                   />
                 )}

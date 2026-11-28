@@ -1,6 +1,20 @@
 const Issue = require("../models/Issue");
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+const cloudinary = require("../config/cloudinary");
+
+const uploadToCloudinary = (fileBuffer) => {
+  return new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      { folder: "fixmycity" },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      }
+    );
+    stream.end(fileBuffer);
+  });
+};
 
 const createIssue = async (req, res) => {
   try {
@@ -29,12 +43,14 @@ const createIssue = async (req, res) => {
       });
     }
 
+    const uploadResult = await uploadToCloudinary(req.file.buffer);
+
     const newIssue = await Issue.create({
       title,
       description,
       location,
       category,
-      image: `/uploads/${req.file.filename}`,
+      image: uploadResult.secure_url,
       reportedBy: req.user.id,
     });
 

@@ -4,7 +4,7 @@ import { ArrowLeft, MapPin, CalendarDays } from "lucide-react";
 import axios from "axios";
 
 import "../Css/ViewIssueDetail.css";
-import API_URL from "../utils/api";
+import API_URL, { getImageUrl } from "../utils/api";
 
 export default function ViewIssueDetail() {
   const { id } = useParams();
@@ -85,7 +85,7 @@ export default function ViewIssueDetail() {
           {issue.image && (
             <div className="issueDetailImage">
               <img
-                src={`${API_URL}${issue.image}`}
+                src={getImageUrl(issue.image)}
                 alt={issue.title}
               />
             </div>

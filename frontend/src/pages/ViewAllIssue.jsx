@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import axios from "axios";
 import { getAuthState } from "../utils/auth";
 import "../Css/ViewAllIssue.css";
-import API_URL from "../utils/api";
+import API_URL, { getImageUrl } from "../utils/api";
 
 const ViewAllIssues = () => {
   const navigate = useNavigate();
@@ -318,7 +318,7 @@ const ViewAllIssues = () => {
                 {issue.image && (
                   <img
                     className="issueImage"
-                    src={`${API_URL}${issue.image}`}
+                    src={getImageUrl(issue.image)}
                     alt={issue.title}
                   />
                 )}
