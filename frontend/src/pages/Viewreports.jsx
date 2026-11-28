@@ -87,21 +87,6 @@ const ViewReports = () => {
     }));
   }, [reports]);
 
-  // Location data for Bar Chart (Top 5 locations)
-  const locationData = useMemo(() => {
-    if (reports.length === 0) return [];
-    const counts = {};
-    reports.forEach((r) => {
-      const loc = r.location?.trim() || "Unknown";
-      counts[loc] = (counts[loc] || 0) + 1;
-    });
-
-    return Object.entries(counts)
-      .map(([location, count]) => ({ location, reports: count }))
-      .sort((a, b) => b.reports - a.reports)
-      .slice(0, 5);
-  }, [reports]);
-
   // Monthly data from createdAt
   const monthlyData = useMemo(() => {
     const monthNames = [
@@ -507,51 +492,6 @@ const ViewReports = () => {
           </div>
 
         </div>
-
-      </div>
-
-
-      {/* LOCATION ANALYTICS */}
-
-      <div className="report-box location-box">
-
-        <h3>Location-wise Reports</h3>
-
-        <p>Number of complaints reported in different sectors</p>
-
-        <ResponsiveContainer width="100%" height={280}>
-
-          <BarChart data={locationData}>
-
-            <CartesianGrid
-              strokeDasharray="3 3"
-              vertical={false}
-              stroke="#E2E1DC"
-            />
-
-            <XAxis
-              dataKey="location"
-              axisLine={false}
-              tickLine={false}
-            />
-
-            <YAxis
-              axisLine={false}
-              tickLine={false}
-            />
-
-            <Tooltip />
-
-            <Bar
-              dataKey="reports"
-              fill="#8BB51D"
-              radius={[7, 7, 0, 0]}
-              barSize={40}
-            />
-
-          </BarChart>
-
-        </ResponsiveContainer>
 
       </div>
 
