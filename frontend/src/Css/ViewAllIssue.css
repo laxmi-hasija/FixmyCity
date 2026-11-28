@@ -7,6 +7,40 @@
   box-sizing: border-box;
 }
 
+/* Top Bar & Back Button */
+
+.viewAllIssuesPage .topBar {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 18px;
+}
+
+.viewAllIssuesPage .backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid #d5d5cf;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.viewAllIssuesPage .backBtn:hover {
+  border-color: #95c11f;
+  background-color: #95c11f;
+  color: #111111;
+}
+
+.viewAllIssuesPage .backBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* Header */
 
 .viewAllIssuesPage .headerSection {

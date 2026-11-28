@@ -1,12 +1,21 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import axios from "axios";
+import { getAuthState } from "../utils/auth";
 import "../Css/ViewAllIssue.css";
 
 const ViewAllIssues = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const token = localStorage.getItem("token");
+  const { token, isAuthenticated, isAdmin } = getAuthState();
+
+  const backTarget = !isAuthenticated
+    ? "/"
+    : isAdmin
+    ? "/adminDashboard"
+    : "/userDashboard";
+  const backLabel = isAuthenticated ? "Back to Dashboard" : "Back to Home";
 
   const isMyFilter = searchParams.get("filter") === "my";
   const [activeTab, setActiveTab] = useState(isMyFilter ? "my" : "all");
@@ -143,6 +152,17 @@ const ViewAllIssues = () => {
 
   return (
     <section className="viewAllIssuesPage">
+      <div className="topBar">
+        <button
+          type="button"
+          className="backBtn"
+          onClick={() => navigate(backTarget)}
+        >
+          <ArrowLeft />
+          <span>{backLabel}</span>
+        </button>
+      </div>
+
       <div className="headerSection">
         <h1>{activeTab === "my" ? "My Reported Issues" : "All Issues"}</h1>
 

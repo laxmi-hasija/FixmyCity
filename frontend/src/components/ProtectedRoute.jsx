@@ -1,19 +1,5 @@
 import { Navigate } from "react-router-dom";
-
-// Safe helper to read auth state from localStorage
-const getAuthState = () => {
-  const token = localStorage.getItem("token");
-  let user = null;
-  try {
-    user = JSON.parse(localStorage.getItem("user") || "null");
-  } catch {
-    user = null;
-  }
-  const role = (user?.role || "").toLowerCase().trim();
-  const isAdmin = role === "admin";
-  const isAuthenticated = Boolean(token && user);
-  return { token, user, role, isAdmin, isAuthenticated };
-};
+import { getAuthState } from "../utils/auth";
 
 // 1. Citizen Route: Only logged-in citizens
 // If not logged in -> /login; If admin -> /adminDashboard
