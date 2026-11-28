@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import axios from "axios";
 import "../../Css/SignUp.css";
+import API_URL from "../../utils/api";
 function Signup() {
   const [name,setName] = useState("");
   const [email,setEmail] = useState("");
@@ -33,7 +34,7 @@ function Signup() {
     }
     try{
       
-    const response = await axios.post(  "http://localhost:5000/api/auth/signup", {
+    const response = await axios.post(  `${API_URL}/api/auth/signup`, {
       name, email , password
     });
     console.log(response.data);

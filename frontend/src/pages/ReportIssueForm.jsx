@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaCamera, FaMapMarkerAlt } from "react-icons/fa";
 import axios from "axios";
+import API_URL from "../utils/api";
 
 export default function ReportIssue() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ export default function ReportIssue() {
 
     const checkUserStatus = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/users/me", {
+        const response = await axios.get(`${API_URL}/api/users/me`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -113,7 +114,7 @@ export default function ReportIssue() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/issues",
+        `${API_URL}/api/issues`,
         formData,
         {
           headers: {

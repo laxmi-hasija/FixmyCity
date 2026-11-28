@@ -4,6 +4,7 @@ import { ArrowLeft, MapPin } from "lucide-react";
 import axios from "axios";
 
 import "../../Css/Login.css";
+import API_URL from "../../utils/api";
 
 function Login() {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ function Login() {
       setLoading(true);
 
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           email,
           password,

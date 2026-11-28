@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import axios from "axios";
 import { getAuthState } from "../utils/auth";
 import "../Css/ViewAllIssue.css";
+import API_URL from "../utils/api";
 
 const ViewAllIssues = () => {
   const navigate = useNavigate();
@@ -32,11 +33,11 @@ const ViewAllIssues = () => {
   const fetchIssues = async (tab) => {
     try {
       setLoading(true);
-      let url = "http://localhost:5000/api/issues";
+      let url = `${API_URL}/api/issues`;
       let headers = {};
 
       if (tab === "my" && token) {
-        url = "http://localhost:5000/api/issues/my-issues";
+        url = `${API_URL}/api/issues/my-issues`;
         headers = { Authorization: `Bearer ${token}` };
       }
 
@@ -73,7 +74,7 @@ const ViewAllIssues = () => {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/issues/${id}`, {
+      await axios.delete(`${API_URL}/api/issues/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -317,7 +318,7 @@ const ViewAllIssues = () => {
                 {issue.image && (
                   <img
                     className="issueImage"
-                    src={`http://localhost:5000${issue.image}`}
+                    src={`${API_URL}${issue.image}`}
                     alt={issue.title}
                   />
                 )}

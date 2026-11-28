@@ -8,6 +8,7 @@ import AdminWelcome from "../components/AdminWelcome";
 import AdminUsers from "../components/AdminUsers";
 import AdminFooter from "../components/AdminFooter";
 import AdminQuickActions from "../components/AdminQuickActions";
+import API_URL from "../utils/api";
 
 function AdminDashboard() {
   const [adminIssues, setAdminIssues] = useState([]);
@@ -15,7 +16,7 @@ function AdminDashboard() {
   const fetchAllIssues = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/issues"
+        `${API_URL}/api/issues`
       );
 
       console.log(response.data);

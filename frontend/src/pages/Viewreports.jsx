@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 import "../Css/Viewreports.css";
+import API_URL from "../utils/api";
 
 // Lime green shades
 const LIME_COLORS = [
@@ -59,7 +60,7 @@ const ViewReports = () => {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/issues");
+        const response = await axios.get(`${API_URL}/api/issues`);
         setReports(response.data.issues || []);
       } catch (error) {
         console.error("Error fetching reports:", error);

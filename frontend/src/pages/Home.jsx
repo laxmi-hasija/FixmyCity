@@ -7,6 +7,7 @@ import Howitworks from "../components/Howitworks";
 import About from "../components/About";
 import Footer from "../components/Footer";
 import "../Css/Home.css";
+import API_URL from "../utils/api";
 
 export default function App() {
   const [stats, setStats] = useState({
@@ -20,7 +21,7 @@ export default function App() {
     const fetchStats = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/issues/stats"
+          `${API_URL}/api/issues/stats`
         );
         if (response.data.success) {
           setStats(response.data.stats);

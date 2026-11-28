@@ -9,6 +9,7 @@ import UserStats from "../components/UserStats";
 import UserReportIssue from "../components/UserReportIssue";
 import UserFooter from "../components/UserFooter";
 import UserIssues from "../components/UserIssues";
+import API_URL from "../utils/api";
 
 function UserDashboard() {
   const [issues, setIssues] = useState([]);
@@ -19,7 +20,7 @@ function UserDashboard() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/issues/my-issues",
+        `${API_URL}/api/issues/my-issues`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -53,7 +54,7 @@ function UserDashboard() {
 
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/api/issues/${id}`, {
+      await axios.delete(`${API_URL}/api/issues/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../Css/AdminUsers.css";
+import API_URL from "../utils/api";
 
 export default function AdminUsers() {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ export default function AdminUsers() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/users");
+        const response = await axios.get(`${API_URL}/api/users`);
         setUsers(response.data.users || []);
       } catch (error) {
         console.error("Error fetching users:", error);

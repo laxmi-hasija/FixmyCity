@@ -3,6 +3,7 @@ import "../Css/Manageissues.css";
 import { useState,useEffect } from "react";
 import axios from "axios";
 
+import API_URL from "../utils/api";
 import {
   Search,
   Eye,
@@ -35,7 +36,7 @@ useEffect(() => {
       
 
       const response = await axios.get(
-        "http://localhost:5000/api/issues/manageissues"
+        `${API_URL}/api/issues/manageissues`
       );
 
       setIssues(response.data.issues);
@@ -59,7 +60,7 @@ if(loading){
   // Update Issue Status
   const updateStatus = async (id, status) => {
     try {
-      await axios.patch(`http://localhost:5000/api/issues/${id}/status`, {
+      await axios.patch(`${API_URL}/api/issues/${id}/status`, {
         status,
       });
 
@@ -90,7 +91,7 @@ if(loading){
       )
     ) {
       try {
-        await axios.delete(`http://localhost:5000/api/issues/${id}`);
+        await axios.delete(`${API_URL}/api/issues/${id}`);
 
         setIssues((prev) =>
           prev.filter((issue) => issue._id !== id)
@@ -330,7 +331,7 @@ if(loading){
                         src={
                           issue.image?.startsWith("http")
                             ? issue.image
-                            : `http://localhost:5000${issue.image}`
+                            : `${API_URL}${issue.image}`
                         }
                         alt={issue.title}
                         className="issue-thumbnail"
@@ -552,7 +553,7 @@ if(loading){
                   src={
                     selectedIssue.image?.startsWith("http")
                       ? selectedIssue.image
-                      : `http://localhost:5000${selectedIssue.image}`
+                      : `${API_URL}${selectedIssue.image}`
                   }
                   alt="Reported civic issue"
                   className="modal-issue-image"
@@ -611,7 +612,7 @@ if(loading){
             src={
               selectedIssue.image?.startsWith("http")
                 ? selectedIssue.image
-                : `http://localhost:5000${selectedIssue.image}`
+                : `${API_URL}${selectedIssue.image}`
             }
             alt="Full size reported issue"
             className="full-issue-image"

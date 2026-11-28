@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../Css/ManageUsers.css";
+import API_URL from "../utils/api";
 
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
@@ -13,7 +14,7 @@ const ManageUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/users");
+        const response = await axios.get(`${API_URL}/api/users`);
         setUsers(response.data.users || []);
       } catch (error) {
         console.error("Error fetching users:", error);
@@ -28,7 +29,7 @@ const ManageUsers = () => {
   const toggleStatus = async (id) => {
     try {
       const response = await axios.patch(
-        `http://localhost:5000/api/users/${id}/status`
+        `${API_URL}/api/users/${id}/status`
       );
       const updatedUser = response.data.user;
 
@@ -51,7 +52,7 @@ const ManageUsers = () => {
   const deleteUser = async (id) => {
     if (window.confirm("Are you sure you want to delete this user?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/users/${id}`);
+        await axios.delete(`${API_URL}/api/users/${id}`);
         setUsers((prev) => prev.filter((user) => user._id !== id));
       } catch (error) {
         console.error("Error deleting user:", error);

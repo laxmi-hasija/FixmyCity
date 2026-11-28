@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../utils/api";
 
 function Issue() {
   const [issues, setIssues] = useState([]);
@@ -10,7 +11,7 @@ function Issue() {
   const getAllIssues = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5000/api/issues"
+        `${API_URL}/api/issues`
       );
 
       setIssues(response.data.issues || []);
@@ -61,7 +62,7 @@ function Issue() {
                 {issue.image && (
                   <img
                     className="issueImage"
-                    src={`http://localhost:5000${issue.image}`}
+                    src={`${API_URL}${issue.image}`}
                     alt={issue.title}
                   />
                 )}
